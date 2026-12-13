@@ -1478,22 +1478,39 @@
             </div>
 
             <div id="ctab-scrubber" class="hidden space-y-3">
-              <input id="local-video-input" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" onchange="loadLocalVideoForScrubber(event)"
-                class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
-              <div id="scrubber-workspace" class="hidden space-y-3">
-                <video id="scrubber-video" class="hidden" muted playsinline preload="auto"></video>
-                <div class="relative h-14 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-700 select-none">
+              <input id="local-video-input" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" onchange="loadLocalVideoForScrubber(event)" class="hidden" />
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="document.getElementById('local-video-input').click()"
+                  class="flex-1 py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-bold text-white flex items-center justify-center gap-2 transition">
+                  <span>🎬 Select Video File to Pick Frame</span>
+                </button>
+              </div>
+              <p id="scrubber-file-label" class="text-[11px] text-zinc-500 truncate">Choose an MP4, MOV, or WebM video from your device to scrub &amp; capture a frame.</p>
+
+              <div id="scrubber-workspace" class="hidden space-y-3 p-3 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div class="relative rounded-xl overflow-hidden bg-black border border-zinc-800 flex items-center justify-center">
+                  <video id="scrubber-video" onclick="toggleScrubberPlay()" muted playsinline preload="auto"
+                    class="w-full max-h-60 object-contain cursor-pointer"></video>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <button id="scrubber-play-btn" type="button" onclick="toggleScrubberPlay()"
+                    class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold transition">
+                    ▶ Play
+                  </button>
+                  <span id="scrubber-time" class="text-[11px] font-mono text-zinc-300">00:00.0 / 00:00.0</span>
+                </div>
+
+                <div class="relative h-14 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-700 select-none">
                   <div id="filmstrip-frames" class="w-full h-full flex"></div>
-                  <input id="scrubber-slider" type="range" min="0" max="100" step="0.1" value="0" oninput="onScrubVideo(this.value)"
+                  <input id="scrubber-slider" type="range" min="0" max="100" step="0.05" value="0" oninput="onScrubVideo(this.value)"
                     class="scrubber-range absolute inset-0 w-full h-full z-10 m-0" />
                 </div>
-                <div class="flex items-center justify-between text-[11px] text-zinc-400">
-                  <span id="scrubber-time">00:00.0</span>
-                  <button type="button" onclick="captureScrubberFrame()"
-                    class="px-3.5 py-1.5 rounded-lg bg-red-600 text-white font-bold text-xs hover:bg-red-500 transition">
-                    Set Current Frame as Cover
-                  </button>
-                </div>
+
+                <button type="button" onclick="captureScrubberFrame(true)"
+                  class="w-full py-2.5 px-3.5 rounded-xl bg-red-600 text-white font-bold text-xs hover:bg-red-500 transition">
+                  ✓ Use This Frame as Cover
+                </button>
               </div>
             </div>
 
@@ -2897,6 +2914,209 @@
         btn.className = 'cover-tab py-1.5 px-2 rounded-lg text-[11px] font-bold transition ' +
           (active ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white');
       });
+      if (tab === 'scrubber' && !scrubberObjectUrl) {
+        const inp = document.getElementById('local-video-input');
+        if (inp) inp.click();
+      }
+    }
+
+    async function handleCustomCoverUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        formCoverData = await compressImage(file, 900, 0.85);
+        const previewImg = document.getElementById('cover-preview-img');
+        if (previewImg) previewImg.src = formCoverData;
+        showToast('Custom cover loaded!');
+      } catch (err) {
+        showToast('Could not read cover image.');
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    function clearScrubberVideoState() {
+      if (scrubberObjectUrl) {
+        URL.revokeObjectURL(scrubberObjectUrl);
+        scrubberObjectUrl = null;
+      }
+      const video = document.getElementById('scrubber-video');
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      const ws = document.getElementById('scrubber-workspace');
+      if (ws) ws.classList.add('hidden');
+      const lbl = document.getElementById('scrubber-file-label');
+      if (lbl) lbl.textContent = 'Choose an MP4, MOV, or WebM video from your device to scrub & capture a frame.';
+      const playBtn = document.getElementById('scrubber-play-btn');
+      if (playBtn) playBtn.textContent = '▶ Play';
+    }
+
+    function removeVideoCover() {
+      formCoverData = '';
+      ['custom-cover-input', 'local-video-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      clearScrubberVideoState();
+      const posX = document.getElementById('cover-pos-x');
+      const posY = document.getElementById('cover-pos-y');
+      const zoom = document.getElementById('cover-zoom');
+      if (posX) posX.value = 50;
+      if (posY) posY.value = 50;
+      if (zoom) zoom.value = 1;
+      setFormOrientation(formOrientation);
+      updateCoverFraming();
+      showToast('Cover image removed.');
+    }
+
+    function formatScrubTime(sec) {
+      const safe = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(safe / 60).toString().padStart(2, '0');
+      const secs = (safe % 60).toFixed(1).padStart(4, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function updateScrubberTimeLabel() {
+      const video = document.getElementById('scrubber-video');
+      const timeLbl = document.getElementById('scrubber-time');
+      if (!video || !timeLbl) return;
+      timeLbl.textContent = `${formatScrubTime(video.currentTime)} / ${formatScrubTime(video.duration || 0)}`;
+    }
+
+    function toggleScrubberPlay() {
+      const video = document.getElementById('scrubber-video');
+      const playBtn = document.getElementById('scrubber-play-btn');
+      if (!video || !video.src) return;
+      if (video.paused) {
+        video.play().catch(() => {});
+        if (playBtn) playBtn.textContent = '⏸ Pause';
+      } else {
+        video.pause();
+        if (playBtn) playBtn.textContent = '▶ Play';
+      }
+    }
+
+    function loadLocalVideoForScrubber(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (scrubberObjectUrl) URL.revokeObjectURL(scrubberObjectUrl);
+      scrubberObjectUrl = URL.createObjectURL(file);
+
+      const video = document.getElementById('scrubber-video');
+      const workspace = document.getElementById('scrubber-workspace');
+      const slider = document.getElementById('scrubber-slider');
+      const strip = document.getElementById('filmstrip-frames');
+      const fileLbl = document.getElementById('scrubber-file-label');
+      const playBtn = document.getElementById('scrubber-play-btn');
+      if (!video || !workspace || !slider || !strip) return;
+
+      if (fileLbl) fileLbl.textContent = 'Selected video: ' + file.name;
+      if (playBtn) playBtn.textContent = '▶ Play';
+
+      video.onerror = function () {
+        showToast('This video codec cannot be decoded in browser — try MP4 (H.264) or Upload Cover.');
+        clearScrubberVideoState();
+      };
+
+      video.ontimeupdate = function () {
+        if (!video.seeking) {
+          slider.value = video.currentTime;
+          updateScrubberTimeLabel();
+        }
+      };
+
+      video.onended = function () {
+        if (playBtn) playBtn.textContent = '▶ Play';
+      };
+
+      video.src = scrubberObjectUrl;
+      video.onloadedmetadata = async function () {
+        const dur = video.duration || 1;
+        slider.min = 0;
+        slider.max = dur;
+        slider.step = Math.max(0.05, dur / 240);
+        slider.value = 0;
+        workspace.classList.remove('hidden');
+        updateScrubberTimeLabel();
+
+        // Build 8-frame filmstrip preview
+        strip.innerHTML = '';
+        const count = 8;
+        const canvas = document.createElement('canvas');
+        canvas.width = 96;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+
+        for (let i = 0; i < count; i++) {
+          const t = (dur * i) / count;
+          await new Promise(resolve => {
+            const onSeek = () => {
+              video.removeEventListener('seeked', onSeek);
+              try {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL('image/jpeg', 0.65);
+                img.className = 'h-full flex-1 object-cover border-r border-black/40 last:border-r-0';
+                strip.appendChild(img);
+              } catch (err) {}
+              resolve();
+            };
+            video.addEventListener('seeked', onSeek);
+            video.currentTime = Math.min(dur - 0.05, Math.max(0, t));
+          });
+        }
+
+        // Reset to start and capture initial frame as cover
+        video.onseeked = function () {
+          video.onseeked = null;
+          captureScrubberFrame(false);
+          updateScrubberTimeLabel();
+        };
+        video.currentTime = 0;
+      };
+    }
+
+    function onScrubVideo(val) {
+      const video = document.getElementById('scrubber-video');
+      const playBtn = document.getElementById('scrubber-play-btn');
+      const t = parseFloat(val) || 0;
+      if (!video || !video.duration) return;
+      if (!video.paused) {
+        video.pause();
+        if (playBtn) playBtn.textContent = '▶ Play';
+      }
+      video.onseeked = function () {
+        captureScrubberFrame(false);
+        updateScrubberTimeLabel();
+      };
+      video.currentTime = t;
+      updateScrubberTimeLabel();
+    }
+
+    function captureScrubberFrame(notifyUser) {
+      const video = document.getElementById('scrubber-video');
+      if (!video || !video.videoWidth) {
+        if (notifyUser) showToast('Select a video file first to pick a frame.');
+        return;
+      }
+      const maxDim = 900;
+      let w = video.videoWidth;
+      let h = video.videoHeight;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(video, 0, 0, w, h);
+      formCoverData = canvas.toDataURL('image/jpeg', 0.85);
+      const previewImg = document.getElementById('cover-preview-img');
+      if (previewImg) previewImg.src = formCoverData;
+      if (notifyUser) showToast('Video frame set as cover!');
     }
 
     async function handleCustomCoverUpload(e) {
@@ -3151,8 +3371,7 @@
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
-      const ws = document.getElementById('scrubber-workspace');
-      if (ws) ws.classList.add('hidden');
+      clearScrubberVideoState();
       document.getElementById('cover-pos-x').value = 50;
       document.getElementById('cover-pos-y').value = 50;
       document.getElementById('cover-zoom').value = 1;
