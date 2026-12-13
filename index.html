@@ -792,9 +792,10 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
     }
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.08); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
   </style>
 </head>
 <body>
@@ -1334,15 +1335,15 @@
   <!-- ========================================================= -->
   <div id="studio-backdrop" onclick="closeStudio()" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]"></div>
 
-  <aside id="studio-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-[#0d0d12] text-zinc-100 border-l border-zinc-800 shadow-2xl translate-x-full flex flex-col">
+  <aside id="studio-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-2xl bg-[#0d0d12] text-zinc-100 border-l border-zinc-800 shadow-2xl translate-x-full flex flex-col">
     <!-- Drawer Header -->
-    <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
+    <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
       <div>
-        <h2 class="font-heading font-extrabold text-base text-white">CineFolio Edit Studio</h2>
-        <p class="text-[11px] text-zinc-400">All changes auto-save in your browser</p>
+        <h2 class="font-heading font-extrabold text-lg text-white">CineFolio Edit Studio</h2>
+        <p class="text-xs text-zinc-400">All changes auto-save in your browser</p>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openExportLinksModal()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
+        <button type="button" onclick="openExportLinksModal()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
           Publish &amp; Export
         </button>
         <button type="button" onclick="closeStudio()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 transition">
@@ -1352,17 +1353,17 @@
     </div>
 
     <!-- Drawer Tabs -->
-    <div class="px-5 py-3 border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto shrink-0 allow-native-scroll">
-      <button type="button" onclick="switchStudioTab('themes')" data-stab="themes" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Themes &amp; Mode</button>
-      <button type="button" onclick="switchStudioTab('videos')" data-stab="videos" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Videos &amp; Cover</button>
-      <button type="button" onclick="switchStudioTab('stills')" data-stab="stills" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Stills Gallery</button>
-      <button type="button" onclick="switchStudioTab('tools')" data-stab="tools" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Editing Tools</button>
-      <button type="button" onclick="switchStudioTab('fonts')" data-stab="fonts" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Fonts</button>
-      <button type="button" onclick="switchStudioTab('profile')" data-stab="profile" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Profile &amp; Contact</button>
+    <div class="px-6 py-3.5 border-b border-zinc-800 flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" onclick="switchStudioTab('themes')" data-stab="themes" class="studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Themes &amp; Mode</button>
+      <button type="button" onclick="switchStudioTab('videos')" data-stab="videos" class="studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Videos &amp; Cover</button>
+      <button type="button" onclick="switchStudioTab('stills')" data-stab="stills" class="studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Stills Gallery</button>
+      <button type="button" onclick="switchStudioTab('tools')" data-stab="tools" class="studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Editing Tools</button>
+      <button type="button" onclick="switchStudioTab('fonts')" data-stab="fonts" class="studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Fonts</button>
+      <button type="button" onclick="switchStudioTab('profile')" data-stab="profile" class="studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Profile &amp; Contact</button>
     </div>
 
     <!-- Drawer Scrollable Body -->
-    <div class="flex-1 overflow-y-auto p-5 space-y-6 allow-native-scroll">
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6 allow-native-scroll">
 
       <!-- TAB 0: 10 THEMES & DARK/LIGHT MODE -->
       <div id="stab-themes" class="space-y-6">
@@ -3488,7 +3489,7 @@
       });
       document.querySelectorAll('.studio-tab').forEach(btn => {
         const active = btn.dataset.stab === tab;
-        btn.className = 'studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ' +
+        btn.className = 'studio-tab px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ' +
           (active ? 'bg-red-600 text-white' : 'bg-zinc-900 text-zinc-400 hover:text-white');
       });
     }
