@@ -67,6 +67,17 @@
   </script>
 
   <style>
+    :root {
+      --border-w: 1px;
+      --radius-sm: 10px;
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html.client-mode .builder-only {
+      display: none !important;
+    }
+
     /* =========================================================
        8. LIQUID GLASS LUXE (True Frosted Glass — Dark & Light)
        ========================================================= */
@@ -916,7 +927,7 @@
               </div>
 
               <!-- Avatar -->
-              <div class="flex justify-center lg:justify-start mb-5">
+              <div id="hero-avatar-wrap" class="flex justify-center lg:justify-start mb-5">
                 <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 shadow-xl" style="background: linear-gradient(135deg, var(--accent), var(--accent-2, var(--border-strong)));">
                   <img id="hero-avatar" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Editor Avatar" decoding="async" class="w-full h-full object-cover rounded-full bg-zinc-900" />
                 </div>
@@ -1221,143 +1232,158 @@
 
           <!-- STILLS & POSTERS -->
           <div id="section-stills" class="mb-6 reveal">
-            <h3 class="font-heading text-lg sm:text-xl font-bold flex items-center gap-2 mb-5">
-              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
-              Color Grading Stills &amp; Posters
-            </h3>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <h3 class="font-heading text-lg sm:text-xl font-bold flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+                Color Grading Stills &amp; Posters
+              </h3>
+              <button type="button" onclick="openStillsUploader()"
+                class="builder-only px-3.5 py-2 theme-btn-secondary text-xs font-bold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add / Remove Images</span>
+              </button>
+            </div>
             <div id="grid-stills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
           </div>
 
-          <div id="empty-portfolio-msg" class="hidden text-center py-16 theme-surface">
-            <p class="theme-muted text-sm">No items match this filter. Click <strong>Edit Studio</strong> to add videos or stills.</p>
+          <div id="empty-portfolio-msg" class="hidden text-center py-16 theme-surface space-y-4">
+            <p class="theme-muted text-sm">No items match this filter. Click <strong>Edit Studio</strong> to add videos or images.</p>
+            <div class="builder-only flex items-center justify-center gap-2.5">
+              <button type="button" onclick="openStillsUploader()" class="px-4 py-2 theme-btn-primary text-xs font-bold">+ Add Images</button>
+              <button type="button" onclick="switchStudioTab('videos'); openStudio();" class="px-4 py-2 theme-btn-secondary text-xs font-bold">+ Add Video</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- CONTACT / HIRE ME -->
+    <!-- CONTACT / HIRE ME SECTION -->
     <!-- ========================================================= -->
-    <section id="contact" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 reveal">
-      <div class="p-8 sm:p-14 theme-card text-center">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Ready to Elevate Your Content?</span>
-        <h2 class="mt-3 font-heading text-3xl sm:text-5xl font-extrabold">
+    <section id="contact" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="theme-card p-8 sm:p-12 text-center">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] theme-accent">Ready to Elevate Your Content?</span>
+        <h2 class="mt-3 font-heading text-3xl sm:text-4xl font-extrabold">
           Let's Cut Your Next Viral Video
         </h2>
-        <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base theme-muted">
+        <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base theme-muted leading-relaxed">
           Have raw footage ready? Reach out directly for rates, turnaround times, or monthly retainer packages.
         </p>
-        <div id="contact-buttons" class="mt-8 flex flex-wrap items-center justify-center gap-3.5"></div>
+        <div id="contact-buttons" class="mt-8 flex flex-wrap items-center justify-center gap-3"></div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="py-8 border-t theme-border text-center text-xs theme-muted">
-    <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Arjun Varma</span>. Built with CineFolio Studio.</p>
+    <div class="max-w-7xl mx-auto px-4">
+      © 2026 <span id="footer-name">Arjun Varma</span>. Built with CineFolio Studio.
+    </div>
   </footer>
 
   <!-- ========================================================= -->
   <!-- CINEMA VIDEO LIGHTBOX MODAL -->
   <!-- ========================================================= -->
-  <div id="video-lightbox" class="hidden fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 allow-native-scroll" onclick="closeVideoLightbox(event)">
-    <div class="relative w-full max-w-5xl flex flex-col items-center" onclick="event.stopPropagation()">
-      <div class="w-full flex items-center justify-between mb-3 text-white gap-3">
+  <div id="video-lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4 allow-native-scroll" onclick="closeVideoLightbox(event)">
+    <div class="w-full max-w-4xl flex flex-col items-center gap-4" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between gap-4 text-white">
         <div class="min-w-0">
-          <span id="lb-video-cat" class="text-[11px] uppercase tracking-widest font-bold" style="color: var(--accent);">CATEGORY</span>
-          <h3 id="lb-video-title" class="font-heading text-lg sm:text-xl font-bold truncate">Video Title</h3>
+          <span id="lb-video-cat" class="text-[10px] font-extrabold tracking-widest uppercase text-red-400">VIDEO</span>
+          <h3 id="lb-video-title" class="font-heading text-lg sm:text-xl font-bold truncate">Project Title</h3>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <a id="lb-gdrive-direct" href="#" target="_blank" rel="noopener noreferrer"
-            class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-white transition">
+          <a id="lb-gdrive-direct" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white transition">
             Open in Drive ↗
           </a>
-          <button onclick="closeVideoLightbox()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition">
+          <button type="button" onclick="closeVideoLightbox()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
 
       <div id="lb-player-container" class="w-full aspect-video bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
-        <iframe id="lb-iframe" src="" class="w-full h-full" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <iframe id="lb-iframe" src="" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
       </div>
 
-      <p id="lb-video-notes" class="mt-3 text-xs sm:text-sm text-zinc-400 text-center max-w-2xl hidden"></p>
+      <p id="lb-video-notes" class="hidden text-xs sm:text-sm text-zinc-300 text-center max-w-2xl"></p>
     </div>
   </div>
 
   <!-- ========================================================= -->
   <!-- IMAGE LIGHTBOX MODAL -->
   <!-- ========================================================= -->
-  <div id="image-lightbox" class="hidden fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 allow-native-scroll" onclick="closeImageLightbox(event)">
-    <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-      <button onclick="closeImageLightbox()" class="self-end mb-3 p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <img id="lb-img" src="" alt="Preview" class="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl border border-zinc-800" />
-      <div class="mt-3 text-center">
-        <div id="lb-img-title" class="font-heading text-white font-bold text-lg"></div>
-        <div id="lb-img-cat" class="text-xs text-zinc-400"></div>
+  <div id="image-lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4 allow-native-scroll" onclick="closeImageLightbox(event)">
+    <div class="w-full max-w-4xl flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between gap-4 text-white">
+        <div class="min-w-0">
+          <span id="lb-img-cat" class="text-[10px] font-extrabold tracking-widest uppercase text-red-400">STILL</span>
+          <h3 id="lb-img-title" class="font-heading text-lg font-bold truncate">Artwork Title</h3>
+        </div>
+        <button type="button" onclick="closeImageLightbox()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="max-h-[80vh] rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 shadow-2xl">
+        <img id="lb-img" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Still Preview" class="max-h-[80vh] w-auto object-contain" />
       </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- EDITOR STUDIO SLIDE-OVER DRAWER -->
+  <!-- EDIT STUDIO SIDE DRAWER -->
   <!-- ========================================================= -->
-  <div id="studio-backdrop" class="hidden fixed inset-0 z-50 bg-black/65" onclick="closeStudio()"></div>
-  <aside id="studio-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-2xl bg-[#0e0e12] text-zinc-100 border-l border-zinc-800 shadow-2xl translate-x-full flex flex-col allow-native-scroll">
-    <!-- Header -->
+  <div id="studio-backdrop" onclick="closeStudio()" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]"></div>
+
+  <aside id="studio-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-[#0d0d12] text-zinc-100 border-l border-zinc-800 shadow-2xl translate-x-full flex flex-col">
+    <!-- Drawer Header -->
     <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
-      <div class="min-w-0">
-        <h2 class="font-heading text-lg font-extrabold text-white flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
-          CineFolio Studio
-        </h2>
-        <p class="text-[11px] text-zinc-400 truncate">Auto-saves locally • Export Client Link or Student Backup</p>
+      <div>
+        <h2 class="font-heading font-extrabold text-base text-white">CineFolio Edit Studio</h2>
+        <p class="text-[11px] text-zinc-400">All changes auto-save in your browser</p>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openExportLinksModal()" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
-          <span>Publish &amp; Export</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openExportLinksModal()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
+          Publish &amp; Export
         </button>
-        <button onclick="closeStudio()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400">
+        <button type="button" onclick="closeStudio()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Studio Tabs -->
-    <div class="px-4 py-2.5 border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto shrink-0 bg-zinc-950">
-      <button onclick="switchStudioTab('themes')" data-stab="themes" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Themes &amp; Mode</button>
-      <button onclick="switchStudioTab('videos')" data-stab="videos" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Videos &amp; Cover</button>
-      <button onclick="switchStudioTab('stills')" data-stab="stills" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Stills Gallery</button>
-      <button onclick="switchStudioTab('tools')" data-stab="tools" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Editing Tools</button>
-      <button onclick="switchStudioTab('fonts')" data-stab="fonts" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Fonts</button>
-      <button onclick="switchStudioTab('profile')" data-stab="profile" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Profile &amp; Contact</button>
+    <!-- Drawer Tabs -->
+    <div class="px-5 py-3 border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto shrink-0 allow-native-scroll">
+      <button type="button" onclick="switchStudioTab('themes')" data-stab="themes" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Themes &amp; Mode</button>
+      <button type="button" onclick="switchStudioTab('videos')" data-stab="videos" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Videos &amp; Cover</button>
+      <button type="button" onclick="switchStudioTab('stills')" data-stab="stills" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Stills Gallery</button>
+      <button type="button" onclick="switchStudioTab('tools')" data-stab="tools" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Editing Tools</button>
+      <button type="button" onclick="switchStudioTab('fonts')" data-stab="fonts" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Fonts</button>
+      <button type="button" onclick="switchStudioTab('profile')" data-stab="profile" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Profile &amp; Contact</button>
     </div>
 
-    <!-- Studio Scrollable Body -->
+    <!-- Drawer Scrollable Body -->
     <div class="flex-1 overflow-y-auto p-5 space-y-6 allow-native-scroll">
 
-      <!-- TAB 0: 10 THEMES + DARK/LIGHT MODE + SMOOTH SCROLL -->
+      <!-- TAB 0: 10 THEMES & DARK/LIGHT MODE -->
       <div id="stab-themes" class="space-y-6">
-        <!-- Dark / Light Mode Switch -->
         <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-3">
           <div>
-            <h3 class="font-heading font-bold text-sm text-white">Theme Appearance Mode</h3>
-            <p class="text-[11px] text-zinc-400">Every single theme supports both Dark &amp; Light modes</p>
+            <div class="text-xs font-bold text-white">Appearance Mode</div>
+            <div class="text-[11px] text-zinc-400">Every theme supports both Light &amp; Dark</div>
           </div>
-          <div class="flex items-center gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
-            <button onclick="setMode('dark')" data-mbtn="dark" class="mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🌙 Dark</button>
-            <button onclick="setMode('light')" data-mbtn="light" class="mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">☀️ Light</button>
+          <div class="flex items-center gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <button type="button" onclick="setMode('light')" data-mbtn="light" class="mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">☀️ Light</button>
+            <button type="button" onclick="setMode('dark')" data-mbtn="dark" class="mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🌙 Dark</button>
           </div>
         </div>
 
-        <!-- 10 Visual Themes Grid -->
-        <div>
-          <h3 class="font-heading font-bold text-sm text-white mb-1">10 Hand-Crafted Visual Themes</h3>
-          <p class="text-[11px] text-zinc-400 mb-3">Try <b>Indian Traditional (3D)</b> or <b>Retro 90s Web</b> — switch Dark/Light anytime.</p>
-          <div id="studio-themes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2.5">
+          <div class="text-xs font-bold text-white">Smooth Scroll Feel</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setScrollMode('silky')" data-smode="silky" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Silky</button>
+            <button type="button" onclick="setScrollMode('crisp')" data-smode="crisp" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Crisp</button>
+            <button type="button" onclick="setScrollMode('native')" data-smode="native" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Native</button>
+          </div>
         </div>
 
         <!-- Optional Custom Traditional Artwork Upload (Visible when Traditional is active) -->
@@ -1367,57 +1393,43 @@
               <h3 class="font-heading font-bold text-sm text-amber-300">Custom Traditional Hero Artwork</h3>
               <p class="text-[11px] text-zinc-400">Upload your own wedding illustration or portrait photo</p>
             </div>
-            <button onclick="resetCustomTradArtwork()" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-[11px] font-bold text-zinc-300 hover:text-white shrink-0">Reset</button>
+            <button id="trad-art-remove-btn" type="button" onclick="resetCustomTradArtwork()" class="hidden px-2.5 py-1 rounded-lg bg-red-500/20 text-[11px] font-bold text-red-300 hover:bg-red-500/30 shrink-0">Remove Image</button>
+          </div>
+          <div id="studio-trad-art-preview-wrap" class="hidden flex items-center gap-3 p-2 rounded-xl bg-zinc-950 border border-zinc-800">
+            <img id="studio-trad-art-preview" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Traditional Artwork Preview" class="w-12 h-14 object-cover rounded-lg border border-zinc-700 shrink-0" />
+            <span class="text-[11px] text-zinc-300 font-semibold">Custom artwork active</span>
           </div>
           <input id="trad-art-input" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleCustomTradArtwork(event)"
             class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500/20 file:text-amber-300 cursor-pointer" />
         </div>
 
-        <!-- Smooth Scroll Setting -->
-        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-heading font-bold text-sm text-white">Butter-Smooth Mouse-Wheel Scroll</h3>
-              <p class="text-[11px] text-zinc-400">Lenis-style 60/120fps inertial glide</p>
-            </div>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">60FPS</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="setScrollMode('silky')" data-smode="silky" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Silky</button>
-            <button onclick="setScrollMode('crisp')" data-smode="crisp" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Crisp</button>
-            <button onclick="setScrollMode('native')" data-smode="native" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Native</button>
-          </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Select Portfolio Theme</label>
+          <div id="studio-themes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
 
-      <!-- TAB 1: VIDEOS & INSTAGRAM-STYLE COVER SELECTOR -->
+      <!-- TAB 1: VIDEOS & INSTAGRAM-STYLE COVER -->
       <div id="stab-videos" class="hidden space-y-6">
-        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
-          <div class="flex items-center justify-between">
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
             <h3 id="video-form-heading" class="font-heading font-bold text-sm text-white">Add Video &amp; Select Cover</h3>
-            <button id="cancel-edit-vid-btn" onclick="resetVideoForm()" class="hidden text-[11px] font-semibold text-zinc-400 hover:text-white">Cancel Edit</button>
+            <button id="cancel-edit-vid-btn" type="button" onclick="resetVideoForm()" class="hidden px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 text-[11px] font-bold hover:bg-zinc-700">Cancel Edit</button>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">1. Video Format</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="orient-btn-vertical" onclick="setFormOrientation('vertical')"
-                class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition">
-                <span class="w-3 h-4 rounded-sm border-2 border-current inline-block"></span>
-                Vertical Reel (9:16)
-              </button>
-              <button type="button" id="orient-btn-horizontal" onclick="setFormOrientation('horizontal')"
-                class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition">
-                <span class="w-5 h-3 rounded-sm border-2 border-current inline-block"></span>
-                Horizontal Video (16:9)
-              </button>
-            </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="orient-btn-vertical" type="button" onclick="setFormOrientation('vertical')" class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition">
+              <span>📱 Vertical Reel (9:16)</span>
+            </button>
+            <button id="orient-btn-horizontal" type="button" onclick="setFormOrientation('horizontal')" class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition">
+              <span>🎬 Horizontal (16:9)</span>
+            </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-zinc-400 mb-1">Project Title *</label>
-              <input id="vid-title" type="text" placeholder="e.g., Luxury Car Commercial"
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Project Title</label>
+              <input id="vid-title" type="text" placeholder="e.g., Royal Telugu Wedding Teaser"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-red-500" />
             </div>
             <div>
@@ -1500,7 +1512,10 @@
                 </div>
               </div>
               <div class="space-y-3">
-                <div class="text-[11px] font-bold text-zinc-300">Cover Framing &amp; Crop</div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-[11px] font-bold text-zinc-300">Cover Framing &amp; Crop</div>
+                  <button type="button" onclick="removeVideoCover()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-[10px] font-bold transition">Remove Cover</button>
+                </div>
                 <div>
                   <div class="flex justify-between text-[10px] text-zinc-400 mb-1"><span>Horizontal (X)</span><span id="lbl-pos-x">50%</span></div>
                   <input id="cover-pos-x" type="range" min="0" max="100" value="50" oninput="updateCoverFraming()" class="w-full accent-red-600" />
@@ -1532,20 +1547,27 @@
       <!-- TAB 2: STILLS & POSTERS GALLERY -->
       <div id="stab-stills" class="hidden space-y-6">
         <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3.5">
-          <h3 class="font-heading font-bold text-sm text-white">Upload Color Grade Still / Poster</h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-heading font-bold text-sm text-white">Add Portfolio Images / Posters</h3>
+            <span class="text-[10px] text-zinc-400">Single or Multiple</span>
+          </div>
 
           <div class="space-y-1.5">
-            <label class="block text-[11px] font-semibold text-zinc-400">Select Image from Device (HEIC, JPG, PNG, WebP, AVIF &amp; All Formats)</label>
-            <input id="still-file-input" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="previewStillFileUpload(event)"
+            <label class="block text-[11px] font-semibold text-zinc-400">Select 1 or More Images (HEIC, JPG, PNG, WebP, AVIF &amp; All Formats)</label>
+            <input id="still-file-input" type="file" multiple accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="previewStillFileUpload(event)"
               class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
           </div>
 
-          <div id="still-live-preview-wrap" class="hidden">
-            <img id="still-live-preview-img" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Still Preview" class="w-full max-h-44 object-cover rounded-xl border border-zinc-700 bg-zinc-950" />
+          <div id="still-live-preview-wrap" class="hidden space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="still-pending-count" class="text-[11px] font-semibold text-emerald-400">1 image ready to add</span>
+              <button type="button" onclick="clearPendingStills()" class="text-[11px] font-bold text-red-400 hover:text-red-300">Clear Selection</button>
+            </div>
+            <div id="still-live-preview-grid" class="grid grid-cols-3 gap-2"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="still-title" type="text" placeholder="Title (e.g., Kodak 2383 Grade)"
+            <input id="still-title" type="text" placeholder="Title (Optional — auto-fills from filename)"
               class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <select id="still-category" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
               <option value="Color Grading">Color Grading</option>
@@ -1554,13 +1576,18 @@
               <option value="Motion Frame">Motion Frame</option>
             </select>
           </div>
-          <button onclick="addGalleryImage()" class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition">
+          <button id="add-still-btn" type="button" onclick="addGalleryImage()" class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 disabled:opacity-50 transition">
             + Add to Stills Gallery
           </button>
         </div>
 
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Uploaded Stills (<span id="studio-still-count">0</span>)</h4>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Uploaded Images (<span id="studio-still-count">0</span>)</h4>
+            <button id="clear-all-stills-btn" type="button" onclick="clearAllStills()" class="hidden px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold hover:bg-red-500/25 transition">
+              Remove All
+            </button>
+          </div>
           <div id="studio-stills-list" class="space-y-2.5"></div>
         </div>
       </div>
@@ -1619,14 +1646,28 @@
         <div class="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
           <span class="text-xs font-bold text-white block">Profile Avatar &amp; Hero Banner</span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Profile Avatar Photo</label>
-              <input type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleProfileImageUpload(event, 'avatar')"
+            <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-[11px] font-semibold text-zinc-400">Profile Avatar Photo</label>
+                <button id="studio-avatar-remove-btn" type="button" onclick="removeProfileImage('avatar')" class="px-2 py-0.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 text-[10px] font-bold">Remove</button>
+              </div>
+              <div id="studio-avatar-preview-wrap" class="flex items-center gap-2.5">
+                <img id="studio-avatar-preview" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Avatar Preview" class="w-10 h-10 rounded-full object-cover border border-zinc-700 bg-zinc-900 shrink-0" />
+                <span id="studio-avatar-status" class="text-[10px] text-zinc-400 truncate">Photo active</span>
+              </div>
+              <input id="inp-avatar-file" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleProfileImageUpload(event, 'avatar')"
                 class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Hero Cover Image (Optional)</label>
-              <input type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleProfileImageUpload(event, 'banner')"
+            <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-[11px] font-semibold text-zinc-400">Hero Cover Image</label>
+                <button id="studio-banner-remove-btn" type="button" onclick="removeProfileImage('banner')" class="hidden px-2 py-0.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 text-[10px] font-bold">Remove</button>
+              </div>
+              <div id="studio-banner-preview-wrap" class="hidden flex items-center gap-2.5">
+                <img id="studio-banner-preview" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Banner Preview" class="w-14 h-9 rounded-lg object-cover border border-zinc-700 bg-zinc-900 shrink-0" />
+                <span class="text-[10px] text-zinc-400 truncate">Banner active</span>
+              </div>
+              <input id="inp-banner-file" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleProfileImageUpload(event, 'banner')"
                 class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
             </div>
           </div>
@@ -2236,38 +2277,67 @@
     // =========================================================
     // 5. PROFILE, CONTACT & CUSTOM TRADITIONAL ARTWORK
     // =========================================================
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || '';
+    }
+
+    function setVal(id, val) {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el) el.value = val || '';
+    }
+
     function renderProfile() {
-      const p = state.profile;
-      const initial = (p.brand || p.name || 'A').trim().charAt(0).toUpperCase();
+      const p = state.profile || DEFAULT_STATE.profile;
+      setText('nav-brand-initial', ((p.brand || p.name || 'A').trim()[0] || 'A').toUpperCase());
+      setText('nav-brand-name', p.brand || p.name || 'ARJUN CUTS');
+      setText('nav-brand-sub', p.role || 'Video Editor & Colorist');
+      setText('hero-name', p.name || 'Arjun Varma');
+      setText('hero-role', p.role || '');
+      setText('hero-bio', p.bio || '');
+      setText('stat-exp', p.experience || '');
+      setText('stat-projects', p.projects || '');
+      setText('stat-clients', p.clients || '');
+      setText('hero-location', p.location || '');
+      setText('footer-name', p.name || 'Arjun Varma');
 
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
-
-      setTxt('nav-brand-initial', initial);
-      setTxt('nav-brand-name', p.brand || p.name);
-      setTxt('nav-brand-sub', p.role);
-      setTxt('hero-name', p.name);
-      setTxt('hero-role', p.role);
-      setTxt('hero-bio', p.bio);
-      setTxt('stat-exp', p.experience);
-      setTxt('stat-projects', p.projects);
-      setTxt('stat-clients', p.clients);
-      setTxt('hero-location', p.location);
-      setTxt('footer-name', p.name);
-      setTxt('footer-year', new Date().getFullYear());
-
+      const avatarWrap = document.getElementById('hero-avatar-wrap');
       const avatarEl = document.getElementById('hero-avatar');
-      if (avatarEl) {
-        avatarEl.src = resolveImageUrl(p.avatar) || DEFAULT_AVATAR;
+      const studioAvatarPrevWrap = document.getElementById('studio-avatar-preview-wrap');
+      const studioAvatarPrev = document.getElementById('studio-avatar-preview');
+      const studioAvatarRemoveBtn = document.getElementById('studio-avatar-remove-btn');
+      if (avatarEl && avatarWrap) {
+        if (p.avatar) {
+          const resolvedAvatar = resolveImageUrl(p.avatar);
+          avatarEl.src = resolvedAvatar;
+          avatarWrap.classList.remove('hidden');
+          if (studioAvatarPrev) studioAvatarPrev.src = resolvedAvatar;
+          if (studioAvatarPrevWrap) studioAvatarPrevWrap.classList.remove('hidden');
+          if (studioAvatarRemoveBtn) studioAvatarRemoveBtn.classList.remove('hidden');
+        } else {
+          avatarWrap.classList.add('hidden');
+          if (studioAvatarPrevWrap) studioAvatarPrevWrap.classList.add('hidden');
+          if (studioAvatarRemoveBtn) studioAvatarRemoveBtn.classList.add('hidden');
+        }
       }
 
       const bannerEl = document.getElementById('hero-banner-bg');
+      const studioBannerPrevWrap = document.getElementById('studio-banner-preview-wrap');
+      const studioBannerPrev = document.getElementById('studio-banner-preview');
+      const studioBannerRemoveBtn = document.getElementById('studio-banner-remove-btn');
       if (bannerEl) {
         if (p.banner) {
-          bannerEl.style.backgroundImage = `url('${resolveImageUrl(p.banner)}')`;
+          const resolvedBanner = resolveImageUrl(p.banner);
+          bannerEl.style.backgroundImage = `url('${resolvedBanner}')`;
           bannerEl.classList.remove('hidden');
+          if (studioBannerPrev) studioBannerPrev.src = resolvedBanner;
+          if (studioBannerPrevWrap) studioBannerPrevWrap.classList.remove('hidden');
+          if (studioBannerRemoveBtn) studioBannerRemoveBtn.classList.remove('hidden');
         } else {
+          bannerEl.style.backgroundImage = '';
           bannerEl.classList.add('hidden');
+          if (studioBannerPrevWrap) studioBannerPrevWrap.classList.add('hidden');
+          if (studioBannerRemoveBtn) studioBannerRemoveBtn.classList.add('hidden');
         }
       }
 
@@ -2314,7 +2384,7 @@
     }
 
     async function handleProfileImageUpload(e, target) {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
         const dataUrl = await compressImage(file, target === 'banner' ? 1400 : 500, 0.85);
@@ -2324,25 +2394,46 @@
         showToast(target === 'banner' ? 'Hero banner updated!' : 'Profile photo updated!');
       } catch (err) {
         showToast('Could not read image file.');
+      } finally {
+        e.target.value = '';
       }
+    }
+
+    function removeProfileImage(target) {
+      if (target !== 'avatar' && target !== 'banner') return;
+      state.profile[target] = '';
+      const inp = document.getElementById(target === 'avatar' ? 'inp-avatar-file' : 'inp-banner-file');
+      if (inp) inp.value = '';
+      renderProfile();
+      persistState();
+      showToast(target === 'banner' ? 'Hero banner removed.' : 'Profile photo removed.');
     }
 
     function renderCustomTradArtwork() {
       const img = document.getElementById('trad-custom-art-img');
       const svg = document.getElementById('trad-default-art-svg');
+      const prevWrap = document.getElementById('studio-trad-art-preview-wrap');
+      const prevImg = document.getElementById('studio-trad-art-preview');
+      const removeBtn = document.getElementById('trad-art-remove-btn');
       if (!img || !svg) return;
       if (state.customTradArt) {
-        img.src = resolveImageUrl(state.customTradArt);
+        const resolved = resolveImageUrl(state.customTradArt);
+        img.src = resolved;
         img.classList.remove('hidden');
         svg.classList.add('hidden');
+        if (prevImg) prevImg.src = resolved;
+        if (prevWrap) prevWrap.classList.remove('hidden');
+        if (removeBtn) removeBtn.classList.remove('hidden');
       } else {
         img.classList.add('hidden');
         svg.classList.remove('hidden');
+        if (prevWrap) prevWrap.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
       }
     }
 
     async function handleCustomTradArtwork(e) {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
         state.customTradArt = await compressImage(file, 900, 0.86);
@@ -2351,6 +2442,8 @@
         showToast('Traditional hero artwork updated!');
       } catch (err) {
         showToast('Could not load artwork image.');
+      } finally {
+        e.target.value = '';
       }
     }
 
@@ -2604,6 +2697,12 @@
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-sm">
                 ${escapeHtml(s.category)}
               </span>
+              ${!isLockedClientMode ? `
+                <button type="button" title="Remove Image" onclick="event.stopPropagation(); deleteStill('${escapeHtml(s.id)}')"
+                  class="builder-only absolute top-3 right-3 px-2.5 py-1 rounded-full bg-red-600/90 hover:bg-red-500 text-white text-[10px] font-bold shadow-lg transition">
+                  Remove ✕
+                </button>
+              ` : ''}
             </div>
             <div class="p-4">
               <h4 class="font-heading font-bold text-sm sm:text-base truncate">${escapeHtml(s.title)}</h4>
@@ -2800,7 +2899,7 @@
     }
 
     async function handleCustomCoverUpload(e) {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
         formCoverData = await compressImage(file, 900, 0.85);
@@ -2809,7 +2908,28 @@
         showToast('Custom cover loaded!');
       } catch (err) {
         showToast('Could not read cover image.');
+      } finally {
+        e.target.value = '';
       }
+    }
+
+    function removeVideoCover() {
+      formCoverData = '';
+      ['custom-cover-input', 'local-video-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const ws = document.getElementById('scrubber-workspace');
+      if (ws) ws.classList.add('hidden');
+      const posX = document.getElementById('cover-pos-x');
+      const posY = document.getElementById('cover-pos-y');
+      const zoom = document.getElementById('cover-zoom');
+      if (posX) posX.value = 50;
+      if (posY) posY.value = 50;
+      if (zoom) zoom.value = 1;
+      setFormOrientation(formOrientation);
+      updateCoverFraming();
+      showToast('Cover image removed.');
     }
 
     function loadLocalVideoForScrubber(e) {
@@ -3068,71 +3188,185 @@
     }
 
     // =========================================================
-    // 15. STILLS & POSTERS GALLERY MANAGEMENT
+    // 15. STILLS & POSTERS GALLERY MANAGEMENT (MULTI-ADD & REMOVE)
     // =========================================================
-    let pendingStillData = '';
+    let pendingStills = [];
+    let clearAllStillsArmed = false;
+    let clearAllStillsTimer = null;
+
+    function openStillsUploader() {
+      if (isLockedClientMode) return;
+      switchStudioTab('stills');
+      openStudio();
+    }
+
+    function formatFilenameAsTitle(filename) {
+      const base = String(filename || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+      if (!base) return 'Portfolio Image';
+      return base.replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function renderPendingStills() {
+      const wrap = document.getElementById('still-live-preview-wrap');
+      const grid = document.getElementById('still-live-preview-grid');
+      const countEl = document.getElementById('still-pending-count');
+      const addBtn = document.getElementById('add-still-btn');
+      if (!wrap || !grid) return;
+
+      if (!pendingStills.length) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        if (addBtn) addBtn.textContent = '+ Add to Stills Gallery';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      if (countEl) {
+        countEl.textContent = pendingStills.length === 1
+          ? '1 image ready to add'
+          : `${pendingStills.length} images ready to add`;
+      }
+      if (addBtn) {
+        addBtn.textContent = pendingStills.length === 1
+          ? '+ Add Image to Gallery'
+          : `+ Add ${pendingStills.length} Images to Gallery`;
+      }
+
+      grid.innerHTML = pendingStills.map((item, idx) => `
+        <div class="relative aspect-[4/3] rounded-xl overflow-hidden border border-zinc-700 bg-zinc-950">
+          <img src="${item.image}" alt="${escapeHtml(item.defaultTitle)}" class="w-full h-full object-cover" />
+          <button type="button" title="Remove selected image" onclick="removePendingStill(${idx})"
+            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold flex items-center justify-center shadow">
+            ✕
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removePendingStill(idx) {
+      pendingStills.splice(idx, 1);
+      renderPendingStills();
+    }
+
+    function clearPendingStills() {
+      pendingStills = [];
+      const fileInp = document.getElementById('still-file-input');
+      if (fileInp) fileInp.value = '';
+      renderPendingStills();
+    }
 
     async function previewStillFileUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        pendingStillData = await compressImage(file, 1100, 0.85);
-        const wrap = document.getElementById('still-live-preview-wrap');
-        const img = document.getElementById('still-live-preview-img');
-        if (img) img.src = pendingStillData;
-        if (wrap) wrap.classList.remove('hidden');
-      } catch (err) {
-        showToast('Could not read still image.');
+      const files = Array.from((e.target && e.target.files) || []);
+      if (!files.length) return;
+
+      const addBtn = document.getElementById('add-still-btn');
+      const titleInp = document.getElementById('still-title');
+      if (addBtn) {
+        addBtn.disabled = true;
+        addBtn.textContent = 'Processing image(s)...';
+      }
+
+      let failedCount = 0;
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImage(file, 1100, 0.85);
+          pendingStills.push({
+            image: dataUrl,
+            defaultTitle: formatFilenameAsTitle(file.name)
+          });
+        } catch (err) {
+          failedCount++;
+        }
+      }
+
+      if (titleInp && !titleInp.value.trim() && pendingStills.length === 1) {
+        titleInp.value = pendingStills[0].defaultTitle;
+      }
+
+      if (addBtn) addBtn.disabled = false;
+      e.target.value = '';
+      renderPendingStills();
+
+      if (failedCount > 0) {
+        showToast(`${failedCount} image(s) could not be read.`);
       }
     }
 
     function addGalleryImage() {
       const titleInp = document.getElementById('still-title');
       const catSel = document.getElementById('still-category');
-      const fileInp = document.getElementById('still-file-input');
-      const title = (titleInp.value || '').trim();
+      const customTitle = (titleInp && titleInp.value ? titleInp.value : '').trim();
+      const category = (catSel && catSel.value) || 'Color Grading';
 
-      if (!pendingStillData) {
-        showToast('Please select an image file first.');
-        return;
-      }
-      if (!title) {
-        showToast('Please enter a title for the still/poster.');
+      if (!pendingStills.length) {
+        showToast('Please select at least 1 image file first.');
         return;
       }
 
-      state.stills.unshift({
-        id: 'still-' + Date.now(),
-        title,
-        category: catSel.value || 'Color Grading',
-        image: pendingStillData
+      const addedCount = pendingStills.length;
+      const now = Date.now();
+      pendingStills.forEach((item, idx) => {
+        const finalTitle = addedCount === 1
+          ? (customTitle || item.defaultTitle || 'Portfolio Image')
+          : (customTitle ? `${customTitle} (${idx + 1})` : item.defaultTitle);
+        state.stills.unshift({
+          id: `still-${now}-${idx}`,
+          title: finalTitle,
+          category,
+          image: item.image
+        });
       });
 
-      pendingStillData = '';
+      pendingStills = [];
       if (titleInp) titleInp.value = '';
-      if (fileInp) fileInp.value = '';
-      const wrap = document.getElementById('still-live-preview-wrap');
-      if (wrap) wrap.classList.add('hidden');
+      clearPendingStills();
 
       persistState();
       renderPortfolio();
       renderStudioStillsList();
-      showToast('Added to Stills Gallery!');
+      showToast(addedCount === 1 ? 'Image added to portfolio!' : `${addedCount} images added to portfolio!`);
     }
 
     function deleteStill(id) {
-      state.stills = state.stills.filter(s => s.id !== id);
+      state.stills = (state.stills || []).filter(s => s.id !== id);
       persistState();
       renderPortfolio();
       renderStudioStillsList();
-      showToast('Still removed.');
+      showToast('Image removed.');
+    }
+
+    function clearAllStills() {
+      const btn = document.getElementById('clear-all-stills-btn');
+      if (!clearAllStillsArmed) {
+        clearAllStillsArmed = true;
+        if (btn) btn.textContent = 'Confirm Remove All?';
+        clearTimeout(clearAllStillsTimer);
+        clearAllStillsTimer = setTimeout(() => {
+          clearAllStillsArmed = false;
+          if (btn) btn.textContent = 'Remove All';
+        }, 3000);
+        return;
+      }
+      clearTimeout(clearAllStillsTimer);
+      clearAllStillsArmed = false;
+      state.stills = [];
+      if (btn) btn.textContent = 'Remove All';
+      persistState();
+      renderPortfolio();
+      renderStudioStillsList();
+      showToast('All gallery images removed.');
     }
 
     function renderStudioStillsList() {
       const list = document.getElementById('studio-stills-list');
       const count = document.getElementById('studio-still-count');
+      const clearAllBtn = document.getElementById('clear-all-stills-btn');
       const stills = state.stills || [];
       if (count) count.textContent = stills.length;
+      if (clearAllBtn) {
+        clearAllBtn.classList.toggle('hidden', stills.length === 0);
+        if (!clearAllStillsArmed) clearAllBtn.textContent = 'Remove All';
+      }
       if (!list) return;
 
       list.innerHTML = stills.length ? stills.map(s => `
@@ -3144,9 +3378,9 @@
               <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(s.category)}</div>
             </div>
           </div>
-          <button onclick="deleteStill('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold hover:bg-red-500/25 shrink-0">Remove</button>
+          <button type="button" onclick="deleteStill('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold hover:bg-red-500/25 shrink-0">Remove</button>
         </div>
-      `).join('') : '<p class="text-xs text-zinc-500">No stills uploaded yet.</p>';
+      `).join('') : '<p class="text-xs text-zinc-500">No images uploaded yet. Use the selector above to add images.</p>';
     }
 
     // =========================================================
@@ -3262,6 +3496,7 @@
     function toggleClientPreview(enable) {
       if (isLockedClientMode) return;
       isClientPreview = !!enable;
+      document.documentElement.classList.toggle('client-mode', isClientPreview);
       closeStudio();
       const toolbar = document.getElementById('editor-toolbar-controls');
       const floatEdit = document.getElementById('floating-edit-btn');
@@ -3278,10 +3513,12 @@
 
     function applyLockedClientMode() {
       isClientPreview = true;
+      document.documentElement.classList.add('client-mode');
       ['#editor-toolbar-controls', '#floating-edit-btn', '#restore-editor-btn', '#studio-backdrop', '#studio-drawer', '#export-links-modal', '#hosting-guide-modal'].forEach(sel => {
         const el = document.querySelector(sel);
         if (el) el.remove();
       });
+      document.querySelectorAll('.builder-only').forEach(el => el.remove());
     }
 
     // =========================================================
@@ -3312,10 +3549,19 @@
       clone.setAttribute('data-mode', state.mode);
 
       if (isClient) {
+        clone.classList.add('client-mode');
         ['#editor-toolbar-controls', '#floating-edit-btn', '#restore-editor-btn', '#studio-backdrop', '#studio-drawer', '#export-links-modal', '#hosting-guide-modal'].forEach(sel => {
           const el = clone.querySelector(sel);
           if (el) el.remove();
         });
+        clone.querySelectorAll('.builder-only').forEach(el => el.remove());
+      } else {
+        ['#export-links-modal', '#hosting-guide-modal', '#studio-backdrop'].forEach(sel => {
+          const el = clone.querySelector(sel);
+          if (el) el.classList.add('hidden');
+        });
+        const drawerClone = clone.querySelector('#studio-drawer');
+        if (drawerClone) drawerClone.classList.add('translate-x-full');
       }
 
       const safeStateJson = JSON.stringify(state).replace(/<\/script>/gi, '<\\/script>');
