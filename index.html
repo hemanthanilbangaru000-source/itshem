@@ -1,0 +1,3435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indian-traditional" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineFolio Studio — Video Editor Portfolio</title>
+
+  <!-- Preload Curated Google Fonts + Retro Pixel & Traditional Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Cinzel:wght@600;700;800&family=Comic+Neue:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lato:wght@400;700&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Orbitron:wght@600;700;800&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Press+Start+2P&family=Raleway:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Client-Side HEIC/HEIF Image Converter (iPhone Photos Support) -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+
+  <!-- Early Google Drive Image Resolver & Error Fallback (Registered before body <img> tags parse) -->
+  <script>
+    window.extractGDriveId = function (url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (!trimmed || trimmed.startsWith('data:')) return '';
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/,
+        /\/d\/([a-zA-Z0-9_-]+)/,
+        /googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/
+      ];
+      for (const p of patterns) {
+        const m = trimmed.match(p);
+        if (m && m[1]) return m[1];
+      }
+      if (/^[a-zA-Z0-9_-]{25,}$/.test(trimmed)) return trimmed;
+      return '';
+    };
+
+    window.resolveImageUrl = function (input) {
+      if (!input || typeof input !== 'string') return '';
+      const trimmed = input.trim();
+      if (!trimmed) return '';
+      if (trimmed.startsWith('data:')) return trimmed;
+      const id = window.extractGDriveId(trimmed);
+      if (id) {
+        return `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+      }
+      return trimmed;
+    };
+
+    window.handleImgError = function (imgEl, fallbackSrc) {
+      if (!imgEl) return;
+      const orig = imgEl.dataset.origSrc || '';
+      if (!orig && !fallbackSrc) return;
+      const id = window.extractGDriveId(orig);
+      const tries = Number(imgEl.dataset.fallbackTries || '0');
+      if (id && tries === 0) {
+        imgEl.dataset.fallbackTries = '1';
+        imgEl.src = `https://lh3.googleusercontent.com/d/${id}=w1600`;
+        return;
+      }
+      if (fallbackSrc && tries < 2) {
+        imgEl.dataset.fallbackTries = '2';
+        imgEl.src = fallbackSrc;
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       8. LIQUID GLASS LUXE (True Frosted Glass — Dark & Light)
+       ========================================================= */
+    html[data-theme="liquid-glass"][data-mode="dark"] {
+      --bg: #070918;
+      --bg-surface: rgba(255, 255, 255, 0.08);
+      --bg-elevated: rgba(255, 255, 255, 0.14);
+      --bg-header: rgba(11, 15, 36, 0.52);
+      --text: #F8FAFF;
+      --text-muted: #C7CEEB;
+      --border: rgba(255, 255, 255, 0.22);
+      --border-strong: rgba(255, 255, 255, 0.48);
+      --accent: #E8C57B;
+      --accent-2: #60A5FA;
+      --accent-text: #070918;
+      --accent-soft: rgba(232, 197, 123, 0.18);
+      --accent-glow: rgba(232, 197, 123, 0.36);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --card-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.11) 100%);
+    }
+    html[data-theme="liquid-glass"][data-mode="light"] {
+      --bg: #E6ECF8;
+      --bg-surface: rgba(255, 255, 255, 0.46);
+      --bg-elevated: rgba(255, 255, 255, 0.64);
+      --bg-header: rgba(255, 255, 255, 0.52);
+      --text: #111630;
+      --text-muted: #464F78;
+      --border: rgba(255, 255, 255, 0.78);
+      --border-strong: rgba(99, 102, 241, 0.55);
+      --accent: #4F46E5;
+      --accent-2: #06B6D4;
+      --accent-text: #FFFFFF;
+      --accent-soft: rgba(79, 70, 229, 0.14);
+      --accent-glow: rgba(79, 70, 229, 0.28);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --card-shadow:
+        0 16px 38px -12px rgba(34, 48, 110, 0.18),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.68),
+        inset 0 -1px 0 rgba(79, 70, 229, 0.08);
+      --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.52) 100%);
+    }
+    html[data-theme="liquid-glass"] {
+      background-color: var(--bg);
+    }
+    html[data-theme="liquid-glass"] body {
+      background-color: transparent;
+    }
+    html[data-theme="liquid-glass"] .glass-only {
+      display: block !important;
+    }
+    /* GPU-promoted fixed liquid aurora backdrop so frosted glass visibly refracts as you scroll */
+    html[data-theme="liquid-glass"][data-mode="dark"] .liquid-glass-backdrop {
+      background-color: #070918;
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(99, 102, 241, 0.48) 0%, transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(14, 165, 233, 0.42) 0%, transparent 40%),
+        radial-gradient(circle at 74% 72%, rgba(232, 197, 123, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 22% 82%, rgba(236, 72, 153, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 50% 48%, rgba(139, 92, 246, 0.22) 0%, transparent 52%);
+      transform: translateZ(0);
+    }
+    html[data-theme="liquid-glass"][data-mode="light"] .liquid-glass-backdrop {
+      background-color: #E6ECF8;
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(99, 102, 241, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 86% 16%, rgba(6, 182, 212, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 76% 74%, rgba(244, 114, 182, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 22% 82%, rgba(251, 191, 36, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 50% 48%, rgba(167, 139, 250, 0.22) 0%, transparent 52%);
+      transform: translateZ(0);
+    }
+    html[data-theme="liquid-glass"] .theme-header,
+    html[data-theme="liquid-glass"] #tools {
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+    }
+    html[data-theme="liquid-glass"] .theme-card,
+    html[data-theme="liquid-glass"] .theme-surface,
+    html[data-theme="liquid-glass"] .theme-btn-secondary {
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      box-shadow: var(--card-shadow);
+    }
+    html[data-theme="liquid-glass"] .theme-card {
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme="liquid-glass"] .theme-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.28) 0%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.14) 100%);
+      opacity: 0.45;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    html[data-theme="liquid-glass"] .theme-card:hover::after {
+      opacity: 0.9;
+    }
+    html[data-theme="liquid-glass"] .theme-btn-primary {
+      box-shadow: 0 12px 28px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    /* =========================================================
+       1. RETRO 90s WEB (Netscape Studios Aesthetic)
+       ========================================================= */
+    html[data-theme="retro-90s"][data-mode="dark"] {
+      --bg: #121236;
+      --bg-surface: #FAF0D7;
+      --bg-elevated: #1d1d4d;
+      --bg-header: rgba(18, 18, 54, 0.97);
+      --text: #FAF0D7;
+      --text-muted: #b8c2e0;
+      --border: #121024;
+      --border-strong: #28B8A5;
+      --accent: #F27D3B;
+      --accent-2: #28B8A5;
+      --accent-text: #121024;
+      --accent-soft: rgba(40, 184, 165, 0.22);
+      --accent-glow: rgba(18, 16, 36, 0.8);
+      --radius: 4px;
+      --radius-sm: 3px;
+      --border-w: 2.5px;
+      --card-shadow: 4px 4px 0px #121024;
+      --retro-bar: #4E3FA3;
+      --retro-card-text: #121024;
+    }
+    html[data-theme="retro-90s"][data-mode="light"] {
+      --bg: #F7EED8;
+      --bg-surface: #FFFDF6;
+      --bg-elevated: #EFE2C2;
+      --bg-header: rgba(247, 238, 216, 0.97);
+      --text: #121024;
+      --text-muted: #4a4563;
+      --border: #121024;
+      --border-strong: #1F9E8E;
+      --accent: #E86A28;
+      --accent-2: #1F9E8E;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(31, 158, 142, 0.16);
+      --accent-glow: rgba(18, 16, 36, 0.45);
+      --radius: 4px;
+      --radius-sm: 3px;
+      --border-w: 2.5px;
+      --card-shadow: 4px 4px 0px #121024;
+      --retro-bar: #5B4AB8;
+      --retro-card-text: #121024;
+    }
+    html[data-theme="retro-90s"][data-mode="dark"] body {
+      background-image:
+        linear-gradient(rgba(37, 37, 96, 0.65) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 37, 96, 0.65) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    html[data-theme="retro-90s"][data-mode="light"] body {
+      background-image:
+        linear-gradient(rgba(18, 16, 36, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 16, 36, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    html[data-theme="retro-90s"] .retro-only { display: block !important; }
+    html[data-theme="retro-90s"] .retro-only-flex { display: flex !important; }
+    html[data-theme="retro-90s"] .theme-card {
+      background-color: var(--bg-surface);
+      color: var(--retro-card-text);
+      border: 2.5px solid #121024;
+      box-shadow: 4px 4px 0px #121024;
+      border-radius: 4px;
+    }
+    html[data-theme="retro-90s"] .theme-card .theme-muted {
+      color: #4a4563;
+    }
+    html[data-theme="retro-90s"] .theme-btn-primary,
+    html[data-theme="retro-90s"] .theme-btn-secondary {
+      border: 2.5px solid #121024 !important;
+      box-shadow: 3px 3px 0px #121024;
+      border-radius: 3px;
+    }
+    html[data-theme="retro-90s"] .theme-btn-secondary {
+      background-color: var(--bg-surface);
+      color: #121024;
+    }
+    html[data-theme="retro-90s"] .theme-btn-primary:active,
+    html[data-theme="retro-90s"] .theme-btn-secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #121024;
+    }
+    html[data-theme="retro-90s"] #work {
+      background-color: var(--accent-2);
+      border-top: 3px solid #121024;
+      border-bottom: 3px solid #121024;
+      max-width: 100%;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    html[data-theme="retro-90s"] #work-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      color: #121024;
+      border: 3px solid #121024;
+      box-shadow: 6px 6px 0px #121024;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    html[data-theme="retro-90s"] #work-inner .theme-muted {
+      color: #4a4563;
+    }
+    html[data-theme="retro-90s"] .retro-win-bar {
+      display: flex !important;
+      background-color: var(--retro-bar);
+      color: #ffffff;
+      border-bottom: 2.5px solid #121024;
+      padding: 6px 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Silkscreen', 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================================
+       2. INDIAN TRADITIONAL (3D Festive Wedding Celebration)
+       ========================================================= */
+    html[data-theme="indian-traditional"][data-mode="light"] {
+      --bg: #FFF6E6;
+      --bg-surface: #FFFDF8;
+      --bg-elevated: #FCE8C5;
+      --bg-header: rgba(255, 246, 230, 0.96);
+      --text: #3A1215;
+      --text-muted: #7A4438;
+      --border: rgba(143, 25, 34, 0.22);
+      --border-strong: #E5A229;
+      --accent: #8F1922;
+      --accent-2: #E5A229;
+      --accent-text: #FFFDF8;
+      --accent-soft: rgba(247, 200, 75, 0.26);
+      --accent-glow: rgba(143, 25, 34, 0.28);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --border-w: 1.5px;
+      --card-shadow: 0 16px 34px -12px rgba(143, 25, 34, 0.2);
+      --trad-crimson: #8F1922;
+      --trad-gold: #E5A229;
+      --trad-teal: #1D7A74;
+    }
+    html[data-theme="indian-traditional"][data-mode="dark"] {
+      --bg: #1D0A0E;
+      --bg-surface: #2B0E15;
+      --bg-elevated: #3A141D;
+      --bg-header: rgba(29, 10, 14, 0.96);
+      --text: #FFF6E6;
+      --text-muted: #E3C4B0;
+      --border: rgba(245, 193, 78, 0.28);
+      --border-strong: #F5C14E;
+      --accent: #F5C14E;
+      --accent-2: #E86A2C;
+      --accent-text: #1D0A0E;
+      --accent-soft: rgba(245, 193, 78, 0.16);
+      --accent-glow: rgba(245, 193, 78, 0.35);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --border-w: 1.5px;
+      --card-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.78);
+      --trad-crimson: #C92A37;
+      --trad-gold: #F5C14E;
+      --trad-teal: #2FA89F;
+    }
+    html[data-theme="indian-traditional"][data-mode="light"] body {
+      background-image: radial-gradient(circle at 75% 8%, rgba(247, 200, 75, 0.28) 0%, rgba(252, 232, 197, 0.35) 38%, transparent 72%);
+    }
+    html[data-theme="indian-traditional"][data-mode="dark"] body {
+      background-image: radial-gradient(circle at 75% 8%, rgba(245, 193, 78, 0.14) 0%, rgba(143, 25, 34, 0.22) 40%, transparent 74%);
+    }
+    html[data-theme="indian-traditional"] .trad-only { display: block !important; }
+    html[data-theme="indian-traditional"] .trad-only-flex { display: flex !important; }
+    html[data-theme="indian-traditional"] .trad-3d-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    html[data-theme="indian-traditional"] .trad-3d-diorama {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+    html[data-theme="indian-traditional"] .trad-layer-mid { transform: translateZ(20px); }
+    html[data-theme="indian-traditional"] .trad-layer-front { transform: translateZ(38px); }
+    html[data-theme="indian-traditional"] .theme-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 240, 200, 0.35);
+    }
+    html[data-theme="indian-traditional"] .theme-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, transparent 30%, rgba(247, 200, 75, 0.16) 50%, transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    html[data-theme="indian-traditional"] .theme-card:hover::after {
+      opacity: 1;
+    }
+    @keyframes tradBokehFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+      50% { transform: translate3d(0, -14px, 0) scale(1.12); opacity: 0.85; }
+    }
+    .trad-bokeh-orb {
+      will-change: transform, opacity;
+      animation: tradBokehFloat 5.5s ease-in-out infinite;
+    }
+
+    /* =========================================================
+       3. 2D CARTOON POP (Light & Dark)
+       ========================================================= */
+    html[data-theme="cartoon-pop"][data-mode="light"] {
+      --bg: #FFF9E6;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FFE97F;
+      --bg-header: rgba(255, 249, 230, 0.97);
+      --text: #111111;
+      --text-muted: #3f3a2c;
+      --border: #111111;
+      --border-strong: #111111;
+      --accent: #FF2E4C;
+      --accent-2: #00D4FF;
+      --accent-text: #ffffff;
+      --accent-soft: #FFE97F;
+      --accent-glow: rgba(17, 17, 17, 0.25);
+      --radius: 14px;
+      --border-w: 3px;
+      --card-shadow: 6px 6px 0px #111111;
+    }
+    html[data-theme="cartoon-pop"][data-mode="dark"] {
+      --bg: #141320;
+      --bg-surface: #1F1D30;
+      --bg-elevated: #2A2742;
+      --bg-header: rgba(20, 19, 32, 0.97);
+      --text: #FFF8E1;
+      --text-muted: #CFC8E8;
+      --border: #000000;
+      --border-strong: #FFE97F;
+      --accent: #FFE97F;
+      --accent-2: #FF2E93;
+      --accent-text: #111111;
+      --accent-soft: rgba(255, 46, 147, 0.22);
+      --accent-glow: rgba(0, 0, 0, 0.85);
+      --radius: 14px;
+      --border-w: 3px;
+      --card-shadow: 6px 6px 0px #000000;
+    }
+    html[data-theme="cartoon-pop"] body {
+      background-image: radial-gradient(rgba(128, 128, 128, 0.16) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+    html[data-theme="cartoon-pop"] .theme-btn-primary,
+    html[data-theme="cartoon-pop"] .theme-btn-secondary {
+      border: 3px solid #111111 !important;
+      box-shadow: 4px 4px 0px #111111;
+    }
+
+    /* =========================================================
+       4. FINE ART GALLERY (Light & Dark)
+       ========================================================= */
+    html[data-theme="fine-art"][data-mode="light"] {
+      --bg: #F3EDE2;
+      --bg-surface: #FBF8F1;
+      --bg-elevated: #E9E0D0;
+      --bg-header: rgba(243, 237, 226, 0.96);
+      --text: #1F1B16;
+      --text-muted: #5C5346;
+      --border: #C9BCA7;
+      --border-strong: #234876;
+      --accent: #C44D2D;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(35, 72, 118, 0.12);
+      --accent-glow: rgba(196, 77, 45, 0.25);
+      --radius: 4px;
+      --card-shadow: 0 10px 24px -10px rgba(31, 27, 22, 0.18);
+    }
+    html[data-theme="fine-art"][data-mode="dark"] {
+      --bg: #131210;
+      --bg-surface: #1C1A17;
+      --bg-elevated: #26231E;
+      --bg-header: rgba(19, 18, 16, 0.96);
+      --text: #F2ECE1;
+      --text-muted: #B0A594;
+      --border: #4A4338;
+      --border-strong: #C9A96E;
+      --accent: #C9A96E;
+      --accent-text: #131210;
+      --accent-soft: rgba(201, 169, 110, 0.15);
+      --accent-glow: rgba(0, 0, 0, 0.6);
+      --radius: 4px;
+      --card-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.75);
+    }
+    html[data-theme="fine-art"] .theme-card {
+      outline: 1px solid var(--border);
+      outline-offset: 4px;
+    }
+
+    /* =========================================================
+       5. CINEMA OBSIDIAN (Dark & Light)
+       ========================================================= */
+    html[data-theme="cinema-obsidian"][data-mode="dark"] {
+      --bg: #08080a;
+      --bg-surface: #111115;
+      --bg-elevated: #1a1a21;
+      --bg-header: rgba(8, 8, 10, 0.95);
+      --text: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent: #dd0000;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(221, 0, 0, 0.16);
+      --accent-glow: rgba(221, 0, 0, 0.36);
+      --radius: 16px;
+      --card-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.72);
+    }
+    html[data-theme="cinema-obsidian"][data-mode="light"] {
+      --bg: #F4F4F6;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E8E8EE;
+      --bg-header: rgba(244, 244, 246, 0.95);
+      --text: #0E0E12;
+      --text-muted: #52525B;
+      --border: #DFDFE6;
+      --border-strong: #0E0E12;
+      --accent: #CC0000;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(204, 0, 0, 0.1);
+      --accent-glow: rgba(204, 0, 0, 0.25);
+      --radius: 16px;
+      --card-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* =========================================================
+       6. CLEAN EDITORIAL (Light & Dark)
+       ========================================================= */
+    html[data-theme="clean-editorial"][data-mode="light"] {
+      --bg: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F2F2F2;
+      --bg-header: rgba(250, 250, 250, 0.96);
+      --text: #111111;
+      --text-muted: #575752;
+      --border: #E4E4DE;
+      --border-strong: #111111;
+      --accent: #111111;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(17, 17, 17, 0.07);
+      --accent-glow: rgba(17, 17, 17, 0.16);
+      --radius: 10px;
+      --card-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="clean-editorial"][data-mode="dark"] {
+      --bg: #121212;
+      --bg-surface: #1A1A1A;
+      --bg-elevated: #242424;
+      --bg-header: rgba(18, 18, 18, 0.96);
+      --text: #F5F5F3;
+      --text-muted: #A3A39E;
+      --border: #2C2C2A;
+      --border-strong: #F5F5F3;
+      --accent: #F5F5F3;
+      --accent-text: #121212;
+      --accent-soft: rgba(245, 245, 243, 0.1);
+      --accent-glow: rgba(0, 0, 0, 0.5);
+      --radius: 10px;
+      --card-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =========================================================
+       7. CYBERPUNK NEON (Dark & Light)
+       ========================================================= */
+    html[data-theme="cyberpunk-neon"][data-mode="dark"] {
+      --bg: #060714;
+      --bg-surface: #0C0E24;
+      --bg-elevated: #141738;
+      --bg-header: rgba(6, 7, 20, 0.95);
+      --text: #E6FBFF;
+      --text-muted: #8EA4C8;
+      --border: rgba(0, 240, 255, 0.34);
+      --border-strong: #FF007A;
+      --accent: #00F0FF;
+      --accent-text: #060714;
+      --accent-soft: rgba(255, 0, 122, 0.18);
+      --accent-glow: rgba(0, 240, 255, 0.42);
+      --radius: 2px;
+      --card-shadow: 0 0 22px -6px rgba(0, 240, 255, 0.28);
+    }
+    html[data-theme="cyberpunk-neon"][data-mode="light"] {
+      --bg: #EEF4FA;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E0ECF7;
+      --bg-header: rgba(238, 244, 250, 0.96);
+      --text: #091326;
+      --text-muted: #465B7A;
+      --border: rgba(0, 140, 190, 0.35);
+      --border-strong: #E6006B;
+      --accent: #0099CC;
+      --accent-text: #FFFFFF;
+      --accent-soft: rgba(230, 0, 107, 0.12);
+      --accent-glow: rgba(0, 153, 204, 0.28);
+      --radius: 2px;
+      --card-shadow: 0 8px 20px -8px rgba(9, 19, 38, 0.16);
+    }
+    html[data-theme="cyberpunk-neon"] body {
+      background-image:
+        linear-gradient(rgba(0, 200, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 200, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    html[data-theme="cyberpunk-neon"] .theme-card {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    /* =========================================================
+       9. SWISS BRUTALIST (Light & Dark)
+       ========================================================= */
+    html[data-theme="swiss-brutalist"][data-mode="light"] {
+      --bg: #E6E6E0;
+      --bg-surface: #F4F4EF;
+      --bg-elevated: #D8D8D0;
+      --bg-header: rgba(230, 230, 224, 0.97);
+      --text: #111111;
+      --text-muted: #454540;
+      --border: #111111;
+      --border-strong: #111111;
+      --accent: #C4FF00;
+      --accent-text: #111111;
+      --accent-soft: rgba(17, 17, 17, 0.08);
+      --accent-glow: rgba(17, 17, 17, 0.2);
+      --radius: 0px;
+      --radius-sm: 0px;
+      --border-w: 2px;
+      --card-shadow: none;
+    }
+    html[data-theme="swiss-brutalist"][data-mode="dark"] {
+      --bg: #0E0E0E;
+      --bg-surface: #181818;
+      --bg-elevated: #222222;
+      --bg-header: rgba(14, 14, 14, 0.97);
+      --text: #F2F2EC;
+      --text-muted: #A1A19A;
+      --border: #F2F2EC;
+      --border-strong: #C4FF00;
+      --accent: #C4FF00;
+      --accent-text: #111111;
+      --accent-soft: rgba(196, 255, 0, 0.14);
+      --accent-glow: rgba(196, 255, 0, 0.22);
+      --radius: 0px;
+      --radius-sm: 0px;
+      --border-w: 2px;
+      --card-shadow: none;
+    }
+    html[data-theme="swiss-brutalist"] .theme-btn-primary {
+      border: 2px solid var(--border) !important;
+    }
+
+    /* =========================================================
+       10. ROYAL EMERALD (Dark & Light)
+       ========================================================= */
+    html[data-theme="royal-emerald"][data-mode="dark"] {
+      --bg: #061A14;
+      --bg-surface: #0B261E;
+      --bg-elevated: #11352A;
+      --bg-header: rgba(6, 26, 20, 0.96);
+      --text: #F3F7F4;
+      --text-muted: #9EB8AE;
+      --border: rgba(226, 193, 107, 0.25);
+      --border-strong: #E2C16B;
+      --accent: #E2C16B;
+      --accent-text: #061A14;
+      --accent-soft: rgba(226, 193, 107, 0.15);
+      --accent-glow: rgba(226, 193, 107, 0.32);
+      --radius: 18px;
+      --card-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+    html[data-theme="royal-emerald"][data-mode="light"] {
+      --bg: #F2F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E3EFE8;
+      --bg-header: rgba(242, 247, 244, 0.96);
+      --text: #0B261E;
+      --text-muted: #46665B;
+      --border: rgba(11, 38, 30, 0.16);
+      --border-strong: #B58E35;
+      --accent: #0F4C3A;
+      --accent-text: #FFFFFF;
+      --accent-soft: rgba(181, 142, 53, 0.16);
+      --accent-glow: rgba(15, 76, 58, 0.25);
+      --radius: 18px;
+      --card-shadow: 0 10px 26px -10px rgba(11, 38, 30, 0.12);
+    }
+
+    /* =========================================================
+       GLOBAL SEMANTIC CLASSES
+       ========================================================= */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .font-heading { font-family: var(--font-heading); }
+
+    .retro-only, .retro-only-flex, .retro-win-bar, .trad-only, .trad-only-flex, .glass-only { display: none; }
+
+    .theme-header {
+      background-color: var(--bg-header);
+      border-bottom: var(--border-w) solid var(--border);
+    }
+
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      will-change: transform;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    html:not([data-theme="indian-traditional"]) .theme-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+    }
+    .theme-card:hover .media-thumb-wrap {
+      transform: scale(1.04);
+    }
+    .media-thumb-wrap {
+      will-change: transform;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-muted { color: var(--text-muted); }
+    .theme-accent { color: var(--accent); }
+    .theme-border { border-color: var(--border); }
+
+    .theme-btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 24px -8px var(--accent-glow);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .theme-btn-primary:hover { filter: brightness(1.08); }
+
+    .theme-btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.18s ease, transform 0.16s ease;
+    }
+    .theme-btn-secondary:hover { border-color: var(--border-strong); }
+
+    .hero-ambient {
+      background: radial-gradient(circle at 50% 10%, var(--accent-soft) 0%, transparent 56%);
+    }
+
+    /* Lightweight IntersectionObserver reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #studio-drawer {
+      will-change: transform;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Instagram-style Filmstrip Scrubber */
+    .scrubber-range { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    .scrubber-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 54px; border-radius: 6px;
+      background: #ffffff; border: 3px solid #dd0000;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    }
+    .scrubber-range::-moz-range-thumb {
+      width: 18px; height: 54px; border-radius: 6px;
+      background: #ffffff; border: 3px solid #dd0000;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <!-- LIQUID GLASS AURORA BACKDROP (Only visible in Liquid Glass Luxe theme) -->
+  <div class="glass-only liquid-glass-backdrop pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 theme-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 theme-btn-primary flex items-center justify-center font-heading font-extrabold text-base shrink-0">
+          <span id="nav-brand-initial">A</span>
+        </div>
+        <div class="truncate">
+          <div id="nav-brand-name" class="font-heading font-bold text-sm sm:text-base tracking-tight truncate">ARJUN CUTS</div>
+          <div id="nav-brand-sub" class="text-[11px] theme-muted leading-none truncate">Video Editor &amp; Colorist</div>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium theme-muted">
+        <a href="#work" class="hover:opacity-100 opacity-85 transition-opacity">Portfolio</a>
+        <a href="#tools" class="hover:opacity-100 opacity-85 transition-opacity">Editing Arsenal</a>
+        <a href="#contact" class="hover:opacity-100 opacity-85 transition-opacity">Hire Me</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Dark / Light Mode Toggle (Always accessible, even in Client View) -->
+        <button id="mode-toggle-btn" onclick="toggleMode()" title="Switch Dark / Light Mode"
+          class="flex items-center gap-1.5 px-2.5 py-2 theme-btn-secondary text-xs font-bold shrink-0">
+          <span id="mode-icon">☀️</span>
+          <span id="mode-label" class="hidden sm:inline">Light</span>
+        </button>
+
+        <!-- Editor Controls (Hidden in Client View & Exported HTML) -->
+        <div id="editor-toolbar-controls" class="flex items-center gap-2">
+          <select id="quick-theme-select" onchange="setTheme(this.value, true)" title="Switch Visual Theme"
+            class="hidden sm:block px-2.5 py-2 text-xs font-bold theme-btn-secondary cursor-pointer focus:outline-none max-w-[165px]">
+          </select>
+
+          <button onclick="toggleClientPreview(true)" title="Temporary Client Preview"
+            class="hidden md:flex items-center gap-1.5 px-2.5 py-2 theme-btn-secondary text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Preview</span>
+          </button>
+
+          <button onclick="openExportLinksModal()" title="Publish Client Link via GitHub & Backup"
+            class="hidden sm:flex items-center gap-1.5 px-3 py-2 theme-btn-secondary text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+            <span>Publish &amp; Export</span>
+          </button>
+
+          <button onclick="openStudio()" title="Open Edit Studio"
+            class="flex items-center gap-1.5 px-3.5 py-2 theme-btn-primary text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Edit Studio</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Bottom-Right Edit Studio Button (Always Visible in Builder Mode) -->
+  <button id="floating-edit-btn" onclick="openStudio()"
+    class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full theme-btn-primary text-xs font-extrabold shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span>Edit Studio</span>
+  </button>
+
+  <!-- Restore Editor Button (Only in Temporary Client Preview) -->
+  <button id="restore-editor-btn" onclick="toggleClientPreview(false)"
+    class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-zinc-900 text-white text-xs font-bold shadow-2xl border border-zinc-700 hover:scale-105 transition-transform flex items-center gap-2">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span>Exit Client View (Esc)</span>
+  </button>
+
+  <!-- ========================================================= -->
+  <!-- MAIN PORTFOLIO WEBSITE -->
+  <!-- ========================================================= -->
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section id="hero-section" class="relative pt-12 pb-16 sm:pt-18 sm:pb-24 hero-ambient overflow-hidden trad-3d-stage">
+      <div id="hero-banner-bg" class="hidden absolute inset-0 -z-10 bg-cover bg-center opacity-20"></div>
+
+      <!-- FESTIVE JASMINE & MARIGOLD TORAN ACCENT (Indian Traditional Only) -->
+      <div class="trad-only pointer-events-none absolute top-0 inset-x-0 z-10 overflow-hidden h-7">
+        <svg viewBox="0 0 1200 32" preserveAspectRatio="none" class="w-full h-full">
+          <defs>
+            <linearGradient id="toranGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E5A229"/>
+              <stop offset="50%" stop-color="#F7C84B"/>
+              <stop offset="100%" stop-color="#E5A229"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 2 Q100 26 200 2 Q300 26 400 2 Q500 26 600 2 Q700 26 800 2 Q900 26 1000 2 Q1100 26 1200 2" fill="none" stroke="url(#toranGold)" stroke-width="3.5"/>
+          <g fill="#FFFDF8" stroke="#E5A229" stroke-width="1">
+            <circle cx="100" cy="14" r="5"/><circle cx="300" cy="14" r="5"/><circle cx="500" cy="14" r="5"/>
+            <circle cx="700" cy="14" r="5"/><circle cx="900" cy="14" r="5"/><circle cx="1100" cy="14" r="5"/>
+          </g>
+          <g fill="#C92A37">
+            <circle cx="200" cy="7" r="4"/><circle cx="400" cy="7" r="4"/><circle cx="600" cy="7" r="4"/>
+            <circle cx="800" cy="7" r="4"/><circle cx="1000" cy="7" r="4"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- LIGHTWEIGHT FLOATING GOLDEN BOKEH ORBS (Indian Traditional Only) -->
+      <div class="trad-only pointer-events-none absolute inset-0 overflow-hidden -z-0">
+        <div class="trad-bokeh-orb absolute top-14 left-[8%] w-3 h-3 rounded-full" style="background:#F7C84B; animation-delay:0s;"></div>
+        <div class="trad-bokeh-orb absolute top-32 right-[12%] w-4 h-4 rounded-full" style="background:#E86A2C; animation-delay:1.2s;"></div>
+        <div class="trad-bokeh-orb absolute bottom-20 left-[18%] w-2.5 h-2.5 rounded-full" style="background:#F5C14E; animation-delay:2.4s;"></div>
+        <div class="trad-bokeh-orb absolute bottom-28 right-[24%] w-3.5 h-3.5 rounded-full" style="background:#F7C84B; animation-delay:0.8s;"></div>
+      </div>
+
+      <div id="trad-diorama-wrap" class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 trad-3d-diorama">
+
+        <div class="relative rounded-3xl p-4 sm:p-8 transition-all trad-layer-mid" id="hero-medallion-box">
+          <!-- HERO CONTENT GRID -->
+          <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 text-center lg:text-left relative z-10">
+            <div class="flex-1 max-w-2xl mx-auto lg:mx-0">
+              <!-- Availability Pill -->
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold mb-6 theme-surface" style="color: var(--retro-card-text, var(--text));">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Available for Freelance &amp; Brand Projects</span>
+              </div>
+
+              <!-- Avatar -->
+              <div class="flex justify-center lg:justify-start mb-5">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 shadow-xl" style="background: linear-gradient(135deg, var(--accent), var(--accent-2, var(--border-strong)));">
+                  <img id="hero-avatar" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Editor Avatar" decoding="async" class="w-full h-full object-cover rounded-full bg-zinc-900" />
+                </div>
+              </div>
+
+              <!-- Name, Role, Bio -->
+              <h1 id="hero-name" class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                Arjun Varma
+              </h1>
+              <p id="hero-role" class="mt-3 text-base sm:text-xl font-bold theme-accent">
+                Cinematic Video Editor, Reels Specialist &amp; Colorist
+              </p>
+              <p id="hero-bio" class="mt-4 max-w-xl mx-auto lg:mx-0 text-sm sm:text-base theme-muted leading-relaxed">
+                Crafting high-retention YouTube edits, viral 9:16 Reels, and commercial brand films that stop the scroll and convert viewers into loyal clients.
+              </p>
+
+              <!-- Stats Strip -->
+              <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm">
+                <div class="px-4 py-2 theme-card flex items-center gap-2">
+                  <span id="stat-exp" class="font-heading font-bold text-sm sm:text-base">4+ Yrs</span>
+                  <span class="theme-muted">Experience</span>
+                </div>
+                <div class="px-4 py-2 theme-card flex items-center gap-2">
+                  <span id="stat-projects" class="font-heading font-bold text-sm sm:text-base">180+</span>
+                  <span class="theme-muted">Projects</span>
+                </div>
+                <div class="px-4 py-2 theme-card flex items-center gap-2">
+                  <span id="stat-clients" class="font-heading font-bold text-sm sm:text-base">65+</span>
+                  <span class="theme-muted">Clients</span>
+                </div>
+                <div class="px-4 py-2 theme-card flex items-center gap-1.5 theme-muted">
+                  <svg class="w-4 h-4 theme-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span id="hero-location">Hyderabad, India</span>
+                </div>
+              </div>
+
+              <!-- CTAs -->
+              <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                <a href="#work" class="px-7 py-3.5 theme-btn-primary font-bold text-sm flex items-center gap-2">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Watch Portfolio</span>
+                </a>
+                <a href="#contact" class="px-7 py-3.5 theme-btn-secondary font-bold text-sm">
+                  Book an Edit
+                </a>
+              </div>
+            </div>
+
+            <!-- 3D PIXAR-STYLE INDIAN WEDDING CELEBRATION ARTWORK (Indian Traditional Only) -->
+            <div class="trad-only trad-layer-front shrink-0 w-72 sm:w-80 lg:w-[340px] mx-auto">
+              <div class="theme-card p-2.5 overflow-hidden relative" style="border: 2.5px solid var(--trad-gold); background: linear-gradient(145deg, var(--bg-surface), var(--bg-elevated));">
+                <!-- Custom Uploaded Traditional Artwork (If user uploads one) -->
+                <img id="trad-custom-art-img" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Traditional Celebration Artwork" class="hidden w-full aspect-[4/5] object-cover rounded-2xl shadow-inner" />
+
+                <!-- Bespoke Multi-Layered 3D Shaded Wedding Celebration SVG -->
+                <svg id="trad-default-art-svg" viewBox="0 0 360 440" class="w-full h-auto rounded-2xl block" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="sunGlow" cx="50%" cy="22%" r="72%">
+                      <stop offset="0%" stop-color="#FFF4C2"/>
+                      <stop offset="45%" stop-color="#F7C259"/>
+                      <stop offset="100%" stop-color="#D97A2B"/>
+                    </radialGradient>
+                    <radialGradient id="skinGroom" cx="42%" cy="35%" r="60%">
+                      <stop offset="0%" stop-color="#E69E73"/>
+                      <stop offset="65%" stop-color="#C8754B"/>
+                      <stop offset="100%" stop-color="#9A4E2C"/>
+                    </radialGradient>
+                    <radialGradient id="skinBride" cx="45%" cy="32%" r="60%">
+                      <stop offset="0%" stop-color="#F0AE84"/>
+                      <stop offset="68%" stop-color="#D48458"/>
+                      <stop offset="100%" stop-color="#A65A35"/>
+                    </radialGradient>
+                    <linearGradient id="sareeCrimson" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#B81D2A"/>
+                      <stop offset="55%" stop-color="#8F1922"/>
+                      <stop offset="100%" stop-color="#5E0B12"/>
+                    </linearGradient>
+                    <linearGradient id="kurtaIvory" x1="0" y1="0" x2="0.8" y2="1">
+                      <stop offset="0%" stop-color="#FFFDF8"/>
+                      <stop offset="70%" stop-color="#F4E6CE"/>
+                      <stop offset="100%" stop-color="#DEC6A0"/>
+                    </linearGradient>
+                    <linearGradient id="goldShine" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFE680"/>
+                      <stop offset="50%" stop-color="#E5A229"/>
+                      <stop offset="100%" stop-color="#A86B0D"/>
+                    </linearGradient>
+                    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+                      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#4A1208" flood-opacity="0.28"/>
+                    </filter>
+                  </defs>
+
+                  <!-- Warm Sunlit Mandap Backdrop -->
+                  <rect width="360" height="440" fill="url(#sunGlow)"/>
+                  <polygon points="180,0 40,260 120,260" fill="#FFF9E0" opacity="0.22"/>
+                  <polygon points="180,0 240,260 320,260" fill="#FFF9E0" opacity="0.22"/>
+
+                  <!-- Cheering Blurred Wedding Guests in Background -->
+                  <g opacity="0.72">
+                    <circle cx="52" cy="115" r="24" fill="#B86B43"/>
+                    <path d="M18 195 Q52 145 86 195 Z" fill="#1D7A74"/>
+                    <circle cx="52" cy="112" r="2.2" fill="#8F1922"/>
+                    <ellipse cx="52" cy="126" rx="7" ry="5" fill="#4A1215"/>
+                    <circle cx="145" cy="92" r="22" fill="#C4784E"/>
+                    <path d="M114 168 Q145 122 176 168 Z" fill="#E86A2C"/>
+                    <ellipse cx="145" cy="102" rx="6" ry="4.5" fill="#4A1215"/>
+                    <circle cx="242" cy="88" r="23" fill="#BF7147"/>
+                    <path d="M210 165 Q242 118 274 165 Z" fill="#1D7A74"/>
+                    <ellipse cx="242" cy="99" rx="6.5" ry="5" fill="#4A1215"/>
+                    <circle cx="318" cy="128" r="24" fill="#C4784E"/>
+                    <path d="M284 210 Q318 158 352 210 Z" fill="#C22B5B"/>
+                    <ellipse cx="318" cy="140" rx="7" ry="5" fill="#4A1215"/>
+                  </g>
+
+                  <!-- Soft Festive Bokeh Orbs -->
+                  <circle cx="34" cy="48" r="14" fill="#FFF5C8" opacity="0.45"/>
+                  <circle cx="310" cy="52" r="18" fill="#FFF5C8" opacity="0.4"/>
+                  <circle cx="195" cy="42" r="10" fill="#FFE17D" opacity="0.5"/>
+
+                  <!-- GROOM (LEFT) -->
+                  <g filter="url(#softShadow)">
+                    <path d="M10 440 L26 268 Q95 236 168 272 L182 440 Z" fill="url(#kurtaIvory)"/>
+                    <path d="M88 265 L88 380" stroke="url(#goldShine)" stroke-width="5" stroke-dasharray="6 4"/>
+                    <rect x="78" y="226" width="38" height="42" rx="14" fill="#B2623B"/>
+                    <path d="M44 152 Q42 94 102 90 Q156 88 164 142 Q156 124 118 122 Q68 122 50 156 Z" fill="#2A1610"/>
+                    <path d="M52 146 Q52 232 104 236 Q154 232 156 148 Q154 118 104 118 Q54 118 52 146 Z" fill="url(#skinGroom)"/>
+                    <ellipse cx="49" cy="176" rx="8" ry="13" fill="#C8754B"/>
+                    <path d="M68 152 Q82 146 94 152" stroke="#24120D" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <path d="M114 152 Q128 146 142 152" stroke="#24120D" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="82" cy="168" rx="10" ry="11" fill="#FFFDF9"/>
+                    <circle cx="84" cy="168" r="6" fill="#2B150E"/>
+                    <circle cx="86" cy="165" r="2.2" fill="#FFFFFF"/>
+                    <ellipse cx="126" cy="168" rx="10" ry="11" fill="#FFFDF9"/>
+                    <circle cx="124" cy="168" r="6" fill="#2B150E"/>
+                    <circle cx="126" cy="165" r="2.2" fill="#FFFFFF"/>
+                    <ellipse cx="69" cy="186" rx="9" ry="5" fill="#E86A4A" opacity="0.32"/>
+                    <ellipse cx="139" cy="186" rx="9" ry="5" fill="#E86A4A" opacity="0.32"/>
+                    <path d="M76 196 Q104 206 132 196 Q128 220 104 222 Q80 220 76 196 Z" fill="#5A1519"/>
+                    <path d="M80 198 Q104 205 128 198 Q126 206 104 208 Q82 206 80 198 Z" fill="#FFFFFF"/>
+                    <path d="M62 198 Q68 232 104 236 Q140 232 146 198" fill="none" stroke="#2A1610" stroke-width="4" opacity="0.65" stroke-linecap="round"/>
+                    <g>
+                      <path d="M46 254 Q40 340 62 435" fill="none" stroke="#FFFDF5" stroke-width="18" stroke-linecap="round" stroke-dasharray="2 10"/>
+                      <path d="M148 258 Q150 340 132 435" fill="none" stroke="#FFFDF5" stroke-width="18" stroke-linecap="round" stroke-dasharray="2 10"/>
+                      <circle cx="46" cy="312" r="10" fill="#B81D2A"/>
+                      <circle cx="144" cy="318" r="10" fill="#B81D2A"/>
+                      <circle cx="56" cy="390" r="10" fill="#B81D2A"/>
+                    </g>
+                  </g>
+
+                  <!-- BRIDE (RIGHT) -->
+                  <g filter="url(#softShadow)">
+                    <path d="M160 440 L184 294 Q256 266 334 300 L356 440 Z" fill="url(#sareeCrimson)"/>
+                    <path d="M188 310 L328 388" stroke="url(#goldShine)" stroke-width="10" opacity="0.9"/>
+                    <rect x="234" y="256" width="32" height="38" rx="12" fill="#C4744B"/>
+                    <path d="M192 212 Q188 148 250 144 Q312 148 310 214 Q298 182 250 180 Q204 182 192 212 Z" fill="#23120D"/>
+                    <path d="M202 192 Q204 264 250 268 Q296 264 298 192 Q294 162 250 162 Q206 162 202 192 Z" fill="url(#skinBride)"/>
+                    <line x1="250" y1="146" x2="250" y2="168" stroke="url(#goldShine)" stroke-width="2.5"/>
+                    <circle cx="250" cy="170" r="7" fill="url(#goldShine)"/>
+                    <circle cx="250" cy="186" r="3" fill="#B81D2A"/>
+                    <path d="M198 226 L190 244 L206 244 Z" fill="url(#goldShine)"/>
+                    <path d="M302 226 L294 244 L310 244 Z" fill="url(#goldShine)"/>
+                    <ellipse cx="230" cy="208" rx="10" ry="11" fill="#FFFDF9"/>
+                    <circle cx="232" cy="208" r="6" fill="#2B150E"/>
+                    <circle cx="234" cy="205" r="2.2" fill="#FFFFFF"/>
+                    <ellipse cx="270" cy="208" rx="10" ry="11" fill="#FFFDF9"/>
+                    <circle cx="268" cy="208" r="6" fill="#2B150E"/>
+                    <circle cx="270" cy="205" r="2.2" fill="#FFFFFF"/>
+                    <ellipse cx="218" cy="224" rx="9" ry="5" fill="#E86A4A" opacity="0.38"/>
+                    <ellipse cx="282" cy="224" rx="9" ry="5" fill="#E86A4A" opacity="0.38"/>
+                    <path d="M226 234 Q250 242 274 234 Q270 256 250 258 Q230 256 226 234 Z" fill="#631218"/>
+                    <path d="M230 236 Q250 242 270 236 Q268 243 250 245 Q232 243 230 236 Z" fill="#FFFFFF"/>
+                    <path d="M222 284 Q250 306 278 284" fill="none" stroke="url(#goldShine)" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M214 294 Q250 342 286 294" fill="none" stroke="url(#goldShine)" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="250" cy="322" r="7" fill="url(#goldShine)"/>
+                    <g>
+                      <path d="M204 282 Q190 360 196 435" fill="none" stroke="#FFFDF5" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 9"/>
+                      <path d="M296 282 Q312 360 306 435" fill="none" stroke="#FFFDF5" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 9"/>
+                      <circle cx="198" cy="346" r="9.5" fill="#B81D2A"/>
+                      <circle cx="304" cy="346" r="9.5" fill="#B81D2A"/>
+                    </g>
+                  </g>
+                </svg>
+                <div class="mt-2 px-3 py-1.5 rounded-xl text-[11px] font-bold text-center" style="background: var(--accent-soft); color: var(--text);">
+                  ✨ Cinematic Wedding &amp; Festive Storytelling
+                </div>
+              </div>
+            </div>
+
+            <!-- RETRO 90s CRT MONITOR ILLUSTRATION (Only visible in Retro 90s Web) -->
+            <div class="retro-only shrink-0 w-64 sm:w-72 mx-auto">
+              <svg viewBox="0 0 280 250" class="w-full h-auto drop-shadow-[6px_6px_0_#121024]" fill="none">
+                <rect x="28" y="16" width="224" height="156" rx="8" fill="#E8DFC5" stroke="#121024" stroke-width="4"/>
+                <rect x="44" y="30" width="192" height="122" rx="4" fill="#1E6B7B" stroke="#121024" stroke-width="3.5"/>
+                <rect x="114" y="64" width="52" height="38" rx="3" fill="#F2B84B" stroke="#121024" stroke-width="3"/>
+                <path d="M114 70 L132 70 L137 64" fill="#F2B84B" stroke="#121024" stroke-width="3"/>
+                <text x="140" y="124" text-anchor="middle" fill="#FAF0D7" font-family="monospace" font-size="12" font-weight="700">portfolio.exe</text>
+                <path d="M168 96 L168 118 L175 112 L182 122 L186 119 L179 109 L188 108 Z" fill="#FFFFFF" stroke="#121024" stroke-width="2.5"/>
+                <circle cx="232" cy="160" r="4" fill="#28B8A5" stroke="#121024" stroke-width="2"/>
+                <rect x="18" y="176" width="244" height="30" rx="4" fill="#DDD2B4" stroke="#121024" stroke-width="4"/>
+                <rect x="176" y="187" width="58" height="7" fill="#121024"/>
+                <path d="M30 214 L250 214 L264 240 L16 240 Z" fill="#E8DFC5" stroke="#121024" stroke-width="4" stroke-linejoin="round"/>
+                <line x1="42" y1="224" x2="238" y2="224" stroke="#121024" stroke-width="3" stroke-dasharray="10 5"/>
+                <line x1="36" y1="232" x2="244" y2="232" stroke="#121024" stroke-width="3" stroke-dasharray="14 6"/>
+              </svg>
+              <div class="mt-2 px-3 py-1.5 bg-[#4E3FA3] text-[#FAF0D7] border-2 border-[#121024] text-[10px] font-mono font-bold text-center shadow-[3px_3px_0_#121024]">
+                BEST VIEWED IN 4K 60FPS ★
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- RETRO 90s ORANGE "HELLO!" TICKER BANNER (Retro Only) -->
+    <!-- ========================================================= -->
+    <div class="retro-only-flex bg-[#F27D3B] text-[#121024] border-y-[3px] border-[#121024] py-4 px-4">
+      <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-[#FFE14D] border-2 border-[#121024] flex items-center justify-center text-lg shadow-[2px_2px_0_#121024]">☺</span>
+          <div>
+            <div class="font-bold text-base tracking-wider" style="font-family: 'Silkscreen', monospace;">HELLO!</div>
+            <div class="text-xs font-semibold">High-retention edits, crisp 90s soul &amp; modern 4K performance.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-bold font-mono">
+          <span class="px-2.5 py-1 bg-[#FAF0D7] border-2 border-[#121024] shadow-[2px_2px_0_#121024]">4K READY</span>
+          <span class="px-2.5 py-1 bg-[#FAF0D7] border-2 border-[#121024] shadow-[2px_2px_0_#121024]">60FPS SMOOTH</span>
+          <span class="px-2.5 py-1 bg-[#FAF0D7] border-2 border-[#121024] shadow-[2px_2px_0_#121024]">VIRAL CUTS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EDITING ARSENAL / SOFTWARE & TOOLS -->
+    <!-- ========================================================= -->
+    <section id="tools" class="py-10 border-y theme-border" style="background-color: var(--bg-surface);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+          <div class="text-center md:text-left">
+            <div class="text-[11px] font-bold uppercase tracking-[0.22em] theme-accent">Editing Arsenal</div>
+            <div class="font-heading text-base font-bold" style="color: var(--retro-card-text, var(--text));">Software &amp; Tools I Master</div>
+          </div>
+          <div id="tools-strip" class="flex flex-wrap items-center justify-center md:justify-end gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PORTFOLIO SHOWCASE SECTION -->
+    <!-- ========================================================= -->
+    <section id="work" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="work-inner">
+        <!-- Retro 90s Window Title Bar (Retro Theme Only) -->
+        <div class="retro-win-bar">
+          <span>■ FEATURED PROJECTS — C:\PORTFOLIO\EDITS</span>
+          <div class="flex items-center gap-1">
+            <span class="w-4 h-4 bg-[#FAF0D7] text-[#121024] border border-[#121024] flex items-center justify-center text-[10px] font-bold">_</span>
+            <span class="w-4 h-4 bg-[#FAF0D7] text-[#121024] border border-[#121024] flex items-center justify-center text-[10px] font-bold">□</span>
+            <span class="w-4 h-4 bg-[#F27D3B] text-[#121024] border border-[#121024] flex items-center justify-center text-[10px] font-bold">×</span>
+          </div>
+        </div>
+
+        <div class="p-0 sm:p-2" id="work-inner-pad">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Selected Works</span>
+              <h2 class="mt-2 font-heading text-3xl sm:text-4xl font-extrabold">
+                Featured Edits &amp; Visuals
+              </h2>
+            </div>
+
+            <!-- Format Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5 p-1.5 theme-surface">
+              <button onclick="setFilter('all')" data-filter="all" class="filter-tab px-4 py-2 text-xs sm:text-sm font-bold transition">All</button>
+              <button onclick="setFilter('vertical')" data-filter="vertical" class="filter-tab px-4 py-2 text-xs sm:text-sm font-bold transition">Vertical Reels (9:16)</button>
+              <button onclick="setFilter('horizontal')" data-filter="horizontal" class="filter-tab px-4 py-2 text-xs sm:text-sm font-bold transition">Horizontal (16:9)</button>
+              <button onclick="setFilter('stills')" data-filter="stills" class="filter-tab px-4 py-2 text-xs sm:text-sm font-bold transition">Stills &amp; Posters</button>
+            </div>
+          </div>
+
+          <!-- Category Sub-Filter Pills -->
+          <div id="category-pills" class="flex flex-wrap items-center gap-2 mb-10 reveal"></div>
+
+          <!-- VERTICAL REELS (9:16) -->
+          <div id="section-vertical" class="mb-14 reveal">
+            <h3 class="font-heading text-lg sm:text-xl font-bold flex items-center gap-2 mb-5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+              Vertical Reels &amp; Shorts <span class="text-xs font-normal theme-muted">(9:16)</span>
+            </h3>
+            <div id="grid-vertical" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+          </div>
+
+          <!-- HORIZONTAL FILMS (16:9) -->
+          <div id="section-horizontal" class="mb-14 reveal">
+            <h3 class="font-heading text-lg sm:text-xl font-bold flex items-center gap-2 mb-5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+              Horizontal Films &amp; YouTube Edits <span class="text-xs font-normal theme-muted">(16:9)</span>
+            </h3>
+            <div id="grid-horizontal" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          </div>
+
+          <!-- STILLS & POSTERS -->
+          <div id="section-stills" class="mb-6 reveal">
+            <h3 class="font-heading text-lg sm:text-xl font-bold flex items-center gap-2 mb-5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+              Color Grading Stills &amp; Posters
+            </h3>
+            <div id="grid-stills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          </div>
+
+          <div id="empty-portfolio-msg" class="hidden text-center py-16 theme-surface">
+            <p class="theme-muted text-sm">No items match this filter. Click <strong>Edit Studio</strong> to add videos or stills.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONTACT / HIRE ME -->
+    <!-- ========================================================= -->
+    <section id="contact" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="p-8 sm:p-14 theme-card text-center">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Ready to Elevate Your Content?</span>
+        <h2 class="mt-3 font-heading text-3xl sm:text-5xl font-extrabold">
+          Let's Cut Your Next Viral Video
+        </h2>
+        <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base theme-muted">
+          Have raw footage ready? Reach out directly for rates, turnaround times, or monthly retainer packages.
+        </p>
+        <div id="contact-buttons" class="mt-8 flex flex-wrap items-center justify-center gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 border-t theme-border text-center text-xs theme-muted">
+    <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Arjun Varma</span>. Built with CineFolio Studio.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- CINEMA VIDEO LIGHTBOX MODAL -->
+  <!-- ========================================================= -->
+  <div id="video-lightbox" class="hidden fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 allow-native-scroll" onclick="closeVideoLightbox(event)">
+    <div class="relative w-full max-w-5xl flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between mb-3 text-white gap-3">
+        <div class="min-w-0">
+          <span id="lb-video-cat" class="text-[11px] uppercase tracking-widest font-bold" style="color: var(--accent);">CATEGORY</span>
+          <h3 id="lb-video-title" class="font-heading text-lg sm:text-xl font-bold truncate">Video Title</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="lb-gdrive-direct" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-white transition">
+            Open in Drive ↗
+          </a>
+          <button onclick="closeVideoLightbox()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="lb-player-container" class="w-full aspect-video bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+        <iframe id="lb-iframe" src="" class="w-full h-full" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+
+      <p id="lb-video-notes" class="mt-3 text-xs sm:text-sm text-zinc-400 text-center max-w-2xl hidden"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <!-- ========================================================= -->
+  <div id="image-lightbox" class="hidden fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 allow-native-scroll" onclick="closeImageLightbox(event)">
+    <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeImageLightbox()" class="self-end mb-3 p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <img id="lb-img" src="" alt="Preview" class="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl border border-zinc-800" />
+      <div class="mt-3 text-center">
+        <div id="lb-img-title" class="font-heading text-white font-bold text-lg"></div>
+        <div id="lb-img-cat" class="text-xs text-zinc-400"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EDITOR STUDIO SLIDE-OVER DRAWER -->
+  <!-- ========================================================= -->
+  <div id="studio-backdrop" class="hidden fixed inset-0 z-50 bg-black/65" onclick="closeStudio()"></div>
+  <aside id="studio-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-2xl bg-[#0e0e12] text-zinc-100 border-l border-zinc-800 shadow-2xl translate-x-full flex flex-col allow-native-scroll">
+    <!-- Header -->
+    <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <h2 class="font-heading text-lg font-extrabold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+          CineFolio Studio
+        </h2>
+        <p class="text-[11px] text-zinc-400 truncate">Auto-saves locally • Export Client Link or Student Backup</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openExportLinksModal()" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+          <span>Publish &amp; Export</span>
+        </button>
+        <button onclick="closeStudio()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Studio Tabs -->
+    <div class="px-4 py-2.5 border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto shrink-0 bg-zinc-950">
+      <button onclick="switchStudioTab('themes')" data-stab="themes" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Themes &amp; Mode</button>
+      <button onclick="switchStudioTab('videos')" data-stab="videos" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Videos &amp; Cover</button>
+      <button onclick="switchStudioTab('stills')" data-stab="stills" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Stills Gallery</button>
+      <button onclick="switchStudioTab('tools')" data-stab="tools" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Editing Tools</button>
+      <button onclick="switchStudioTab('fonts')" data-stab="fonts" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">10 Fonts</button>
+      <button onclick="switchStudioTab('profile')" data-stab="profile" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">Profile &amp; Contact</button>
+    </div>
+
+    <!-- Studio Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6 allow-native-scroll">
+
+      <!-- TAB 0: 10 THEMES + DARK/LIGHT MODE + SMOOTH SCROLL -->
+      <div id="stab-themes" class="space-y-6">
+        <!-- Dark / Light Mode Switch -->
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-heading font-bold text-sm text-white">Theme Appearance Mode</h3>
+            <p class="text-[11px] text-zinc-400">Every single theme supports both Dark &amp; Light modes</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <button onclick="setMode('dark')" data-mbtn="dark" class="mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🌙 Dark</button>
+            <button onclick="setMode('light')" data-mbtn="light" class="mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">☀️ Light</button>
+          </div>
+        </div>
+
+        <!-- 10 Visual Themes Grid -->
+        <div>
+          <h3 class="font-heading font-bold text-sm text-white mb-1">10 Hand-Crafted Visual Themes</h3>
+          <p class="text-[11px] text-zinc-400 mb-3">Try <b>Indian Traditional (3D)</b> or <b>Retro 90s Web</b> — switch Dark/Light anytime.</p>
+          <div id="studio-themes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Optional Custom Traditional Artwork Upload (Visible when Traditional is active) -->
+        <div id="trad-art-upload-box" class="p-4 rounded-2xl bg-zinc-900 border border-amber-500/40 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-heading font-bold text-sm text-amber-300">Custom Traditional Hero Artwork</h3>
+              <p class="text-[11px] text-zinc-400">Upload your own wedding illustration or portrait photo</p>
+            </div>
+            <button onclick="resetCustomTradArtwork()" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-[11px] font-bold text-zinc-300 hover:text-white shrink-0">Reset</button>
+          </div>
+          <input id="trad-art-input" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleCustomTradArtwork(event)"
+            class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500/20 file:text-amber-300 cursor-pointer" />
+        </div>
+
+        <!-- Smooth Scroll Setting -->
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-sm text-white">Butter-Smooth Mouse-Wheel Scroll</h3>
+              <p class="text-[11px] text-zinc-400">Lenis-style 60/120fps inertial glide</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">60FPS</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setScrollMode('silky')" data-smode="silky" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Silky</button>
+            <button onclick="setScrollMode('crisp')" data-smode="crisp" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Crisp</button>
+            <button onclick="setScrollMode('native')" data-smode="native" class="smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition">Native</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: VIDEOS & INSTAGRAM-STYLE COVER SELECTOR -->
+      <div id="stab-videos" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="video-form-heading" class="font-heading font-bold text-sm text-white">Add Video &amp; Select Cover</h3>
+            <button id="cancel-edit-vid-btn" onclick="resetVideoForm()" class="hidden text-[11px] font-semibold text-zinc-400 hover:text-white">Cancel Edit</button>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">1. Video Format</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="orient-btn-vertical" onclick="setFormOrientation('vertical')"
+                class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition">
+                <span class="w-3 h-4 rounded-sm border-2 border-current inline-block"></span>
+                Vertical Reel (9:16)
+              </button>
+              <button type="button" id="orient-btn-horizontal" onclick="setFormOrientation('horizontal')"
+                class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition">
+                <span class="w-5 h-3 rounded-sm border-2 border-current inline-block"></span>
+                Horizontal Video (16:9)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Project Title *</label>
+              <input id="vid-title" type="text" placeholder="e.g., Luxury Car Commercial"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-red-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Category</label>
+              <select id="vid-category" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none">
+                <option value="Reels">Reels</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Wedding Film">Wedding Film</option>
+                <option value="Music Video">Music Video</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Color Grading">Color Grading</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Google Drive Playback Link</label>
+            <input id="vid-gdrive-url" type="text" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-red-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Editor Notes (Optional)</label>
+            <input id="vid-notes" type="text" placeholder="e.g., Edited in Premiere Pro, graded in DaVinci Resolve"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-red-500" />
+          </div>
+
+          <!-- INSTAGRAM-STYLE COVER SELECTOR -->
+          <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white">2. Select Cover (Instagram Style)</span>
+              <span class="text-[10px] text-zinc-400">Upload image, pick frame or GDrive</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 bg-zinc-900 p-1 rounded-xl">
+              <button type="button" onclick="switchCoverTab('upload')" data-ctab="upload" class="cover-tab py-1.5 px-2 rounded-lg text-[11px] font-bold transition">Upload Cover</button>
+              <button type="button" onclick="switchCoverTab('scrubber')" data-ctab="scrubber" class="cover-tab py-1.5 px-2 rounded-lg text-[11px] font-bold transition">Cover from Video</button>
+              <button type="button" onclick="switchCoverTab('gdrive')" data-ctab="gdrive" class="cover-tab py-1.5 px-2 rounded-lg text-[11px] font-bold transition">GDrive Preview</button>
+            </div>
+
+            <div id="ctab-upload" class="space-y-2">
+              <input id="custom-cover-input" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleCustomCoverUpload(event)"
+                class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+              <p class="text-[11px] text-zinc-500">Supports HEIC (iPhone), JPG, PNG, WebP, AVIF &amp; all image formats.</p>
+            </div>
+
+            <div id="ctab-scrubber" class="hidden space-y-3">
+              <input id="local-video-input" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" onchange="loadLocalVideoForScrubber(event)"
+                class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+              <div id="scrubber-workspace" class="hidden space-y-3">
+                <video id="scrubber-video" class="hidden" muted playsinline preload="auto"></video>
+                <div class="relative h-14 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-700 select-none">
+                  <div id="filmstrip-frames" class="w-full h-full flex"></div>
+                  <input id="scrubber-slider" type="range" min="0" max="100" step="0.1" value="0" oninput="onScrubVideo(this.value)"
+                    class="scrubber-range absolute inset-0 w-full h-full z-10 m-0" />
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-zinc-400">
+                  <span id="scrubber-time">00:00.0</span>
+                  <button type="button" onclick="captureScrubberFrame()"
+                    class="px-3.5 py-1.5 rounded-lg bg-red-600 text-white font-bold text-xs hover:bg-red-500 transition">
+                    Set Current Frame as Cover
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="ctab-gdrive" class="hidden space-y-2.5">
+              <button type="button" onclick="fetchGDriveCoverPreview()"
+                class="w-full py-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold hover:border-red-500 transition">
+                Load Thumbnail from Google Drive Link Above
+              </button>
+              <p class="text-[11px] text-zinc-500">Ensure your Google Drive video link is set to "Anyone with the link".</p>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div class="flex justify-center">
+                <div id="cover-preview-frame" class="w-36 aspect-[9/16] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-700 relative shadow-lg">
+                  <img id="cover-preview-img" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Cover Preview" class="w-full h-full object-cover" />
+                  <span id="cover-preview-badge" class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-bold text-white">9:16</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="text-[11px] font-bold text-zinc-300">Cover Framing &amp; Crop</div>
+                <div>
+                  <div class="flex justify-between text-[10px] text-zinc-400 mb-1"><span>Horizontal (X)</span><span id="lbl-pos-x">50%</span></div>
+                  <input id="cover-pos-x" type="range" min="0" max="100" value="50" oninput="updateCoverFraming()" class="w-full accent-red-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] text-zinc-400 mb-1"><span>Vertical (Y)</span><span id="lbl-pos-y">50%</span></div>
+                  <input id="cover-pos-y" type="range" min="0" max="100" value="50" oninput="updateCoverFraming()" class="w-full accent-red-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] text-zinc-400 mb-1"><span>Zoom</span><span id="lbl-zoom">1.00x</span></div>
+                  <input id="cover-zoom" type="range" min="1" max="1.6" step="0.02" value="1" oninput="updateCoverFraming()" class="w-full accent-red-600" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="saveVideoItem()" id="save-video-btn"
+            class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition">
+            + Add Video to Portfolio
+          </button>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Your Videos (<span id="studio-vid-count">0</span>)</h4>
+          <div id="studio-videos-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: STILLS & POSTERS GALLERY -->
+      <div id="stab-stills" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3.5">
+          <h3 class="font-heading font-bold text-sm text-white">Upload Color Grade Still / Poster</h3>
+
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-semibold text-zinc-400">Select Image from Device (HEIC, JPG, PNG, WebP, AVIF &amp; All Formats)</label>
+            <input id="still-file-input" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="previewStillFileUpload(event)"
+              class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+          </div>
+
+          <div id="still-live-preview-wrap" class="hidden">
+            <img id="still-live-preview-img" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Still Preview" class="w-full max-h-44 object-cover rounded-xl border border-zinc-700 bg-zinc-950" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="still-title" type="text" placeholder="Title (e.g., Kodak 2383 Grade)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="still-category" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+              <option value="Color Grading">Color Grading</option>
+              <option value="YouTube Thumbnail">YouTube Thumbnail</option>
+              <option value="Poster Design">Poster Design</option>
+              <option value="Motion Frame">Motion Frame</option>
+            </select>
+          </div>
+          <button onclick="addGalleryImage()" class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition">
+            + Add to Stills Gallery
+          </button>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Uploaded Stills (<span id="studio-still-count">0</span>)</h4>
+          <div id="studio-stills-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: EDITING TOOLS -->
+      <div id="stab-tools" class="hidden space-y-6">
+        <div>
+          <h3 class="font-heading font-bold text-sm text-white mb-1">Preset Editing Software</h3>
+          <p class="text-[11px] text-zinc-400 mb-3">Toggle the tools you master.</p>
+          <div id="studio-preset-tools-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3.5">
+          <h3 class="font-heading font-bold text-sm text-white">+ Upload Custom Tool Icon (PNG / Image)</h3>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Upload Tool Icon from Device (PNG, HEIC, JPG, WebP, SVG)</label>
+            <input id="custom-tool-img" type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff"
+              class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="custom-tool-name" type="text" placeholder="Tool Name (e.g., Alight Motion)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="custom-tool-tag" type="text" placeholder="Tag (e.g., AI, VFX, Mobile)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          </div>
+          <button onclick="addCustomTool()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition">
+            + Add Custom Tool
+          </button>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Your Custom Tools (<span id="custom-tools-count">0</span>)</h4>
+          <div id="studio-custom-tools-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 10 PREMIUM FONTS + CUSTOM FONT UPLOAD -->
+      <div id="stab-fonts" class="hidden space-y-6">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">10 Curated Font Pairings</label>
+          <div id="studio-fonts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Upload Custom Heading Font (.ttf / .otf / .woff2)</span>
+            <span id="custom-font-status" class="text-[10px] text-emerald-400 font-semibold"></span>
+          </div>
+          <input type="file" accept=".ttf,.otf,.woff,.woff2" onchange="handleCustomFontUpload(event)"
+            class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+        </div>
+      </div>
+
+      <!-- TAB 5: PROFILE & CONTACT -->
+      <div id="stab-profile" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+          <span class="text-xs font-bold text-white block">Profile Avatar &amp; Hero Banner</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Profile Avatar Photo</label>
+              <input type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleProfileImageUpload(event, 'avatar')"
+                class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Hero Cover Image (Optional)</label>
+              <input type="file" accept="image/*,.heic,.heif,.avif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tif,.tiff" onchange="handleProfileImageUpload(event, 'banner')"
+                class="w-full text-[11px] text-zinc-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Editor Name</label>
+            <input id="inp-name" type="text" oninput="updateProfileField('name', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Brand / Studio Handle</label>
+            <input id="inp-brand" type="text" oninput="updateProfileField('brand', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Headline</label>
+          <input id="inp-role" type="text" oninput="updateProfileField('role', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Bio</label>
+          <textarea id="inp-bio" rows="3" oninput="updateProfileField('bio', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Experience</label>
+            <input id="inp-exp" type="text" oninput="updateProfileField('experience', this.value)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Projects</label>
+            <input id="inp-projects" type="text" oninput="updateProfileField('projects', this.value)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Clients</label>
+            <input id="inp-clients" type="text" oninput="updateProfileField('clients', this.value)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Location</label>
+            <input id="inp-location" type="text" oninput="updateProfileField('location', this.value)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-zinc-800">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Email</label>
+            <input id="inp-email" type="email" oninput="updateProfileField('email', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">WhatsApp</label>
+            <input id="inp-whatsapp" type="text" oninput="updateProfileField('whatsapp', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Instagram</label>
+            <input id="inp-instagram" type="text" oninput="updateProfileField('instagram', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">YouTube URL</label>
+            <input id="inp-youtube" type="text" oninput="updateProfileField('youtube', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
+          <span class="text-xs text-zinc-400">Restore original sample portfolio</span>
+          <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl border border-red-500/40 text-red-400 text-xs font-bold hover:bg-red-500/10 transition">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Two-Type Publish & Export Modal (GitHub Client Link vs Student Edit Backup) -->
+  <div id="export-links-modal" class="hidden fixed inset-0 z-[70] bg-black/80 flex items-center justify-center p-4 allow-native-scroll" onclick="closeExportLinksModal(event)">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#111116] text-zinc-100 border border-zinc-800 p-5 sm:p-7 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto allow-native-scroll" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-white">Publish Client Link &amp; Backup</h3>
+          <p class="text-xs text-zinc-400 mt-1">All your uploaded photos, covers &amp; tool PNGs are saved inside the exported file.</p>
+        </div>
+        <button onclick="closeExportLinksModal()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- TYPE 1: CLIENT PORTFOLIO LINK VIA GITHUB PAGES -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-zinc-900/95 border border-emerald-500/50 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+              Type 1 • Client View Link (GitHub)
+            </span>
+            <h4 class="font-heading text-base font-extrabold text-white">Client-Only Website (index.html)</h4>
+            <p class="text-[11px] text-zinc-400 leading-relaxed">
+              <strong>Edit Studio is 100% removed</strong> and all your uploaded images are baked inside. Upload this <code class="text-emerald-300">index.html</code> to your free GitHub Pages repo to get a permanent Client Link!
+            </p>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button onclick="downloadPortfolioHTML('client')" class="w-full py-3 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>Download Client index.html</span>
+            </button>
+            <button onclick="openGithubGuideFromModal()" class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-[11px] font-bold transition">
+              How to create GitHub Client Link (4 Steps) →
+            </button>
+          </div>
+        </div>
+
+        <!-- TYPE 2: STUDENT EDIT BACKUP (KEEP EDITING LATER) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-zinc-900/95 border border-amber-500/40 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+              Type 2 • For Student Editing
+            </span>
+            <h4 class="font-heading text-base font-extrabold text-white">Student Editable Backup</h4>
+            <p class="text-[11px] text-zinc-400 leading-relaxed">
+              Saves all your uploaded images &amp; videos with <strong>Edit Studio active</strong> so you can reopen this file anytime to update your portfolio and re-export.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button onclick="downloadPortfolioHTML('edit')" class="w-full py-3 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>Download Editable Studio HTML</span>
+            </button>
+            <p class="text-[10px] text-zinc-500 leading-snug">
+              Downloads <code class="text-zinc-300">portfolio-studio-editable.html</code> — double-click anytime to edit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Pages Live Client Link Guide Modal -->
+  <div id="hosting-guide-modal" class="hidden fixed inset-0 z-[75] bg-black/85 flex items-center justify-center p-4 allow-native-scroll" onclick="closeHostingGuideModal(event)">
+    <div class="w-full max-w-lg rounded-3xl bg-[#111116] text-zinc-100 border border-emerald-500/40 p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">✓ Client-Only index.html Ready</span>
+          <h3 class="font-heading text-xl font-extrabold text-white mt-1.5">Create Your GitHub Client Link</h3>
+        </div>
+        <button onclick="closeHostingGuideModal()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <ol class="space-y-2.5 text-xs text-zinc-300 list-decimal list-inside leading-relaxed">
+        <li>Open <strong>github.com</strong> → click <strong>+ → New repository</strong> (name it <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-emerald-300">my-portfolio</code>, set to <strong>Public</strong>).</li>
+        <li>Click <strong>uploading an existing file</strong> → drag &amp; drop your downloaded <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-emerald-300">index.html</code> → click <strong>Commit changes</strong>.</li>
+        <li>Open the repo's <strong>Settings → Pages</strong> → under <strong>Branch</strong> select <strong>main</strong> and click <strong>Save</strong>.</li>
+        <li>Refresh after 1 minute — your permanent <strong>Client-Only Link</strong> (<code class="px-1.5 py-0.5 rounded bg-zinc-800 text-emerald-300">username.github.io/my-portfolio</code>) is live with zero Edit Studio buttons!</li>
+      </ol>
+      <button onclick="closeHostingGuideModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-2xl bg-zinc-900 text-white border border-zinc-700 text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Saved
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CINEFOLIO STUDIO ENGINE -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. CURATED THEMES, FONT PAIRINGS & PRESET TOOLS
+    // =========================================================
+    const THEMES = [
+      { id: 'indian-traditional', name: 'Indian Traditional (3D)', desc: 'Sunlit Kanjeevaram gold, festive toran & 3D parallax', defaultFont: 'royal-cinzel', swatches: ['#FFF6E6', '#8F1922', '#E5A229'] },
+      { id: 'retro-90s', name: 'Retro 90s Web', desc: 'Netscape pixel grid, CRT monitor & classic OS windows', defaultFont: 'retro-pixel', swatches: ['#121236', '#F27D3B', '#28B8A5'] },
+      { id: 'liquid-glass', name: 'Liquid Glass Luxe', desc: 'True frosted glass blur with luminous aurora refraction', defaultFont: 'jakarta-modern', swatches: ['#070918', '#E8C57B', '#60A5FA'] },
+      { id: 'cartoon-pop', name: '2D Cartoon Pop', desc: 'Halftone comic dots, bold ink borders & hard shadows', defaultFont: 'comic-bangers', swatches: ['#FFF9E6', '#FF2E4C', '#FFE97F'] },
+      { id: 'fine-art', name: 'Fine Art Gallery', desc: 'Museum linen canvas with double-matted exhibition frames', defaultFont: 'gallery-cormorant', swatches: ['#F3EDE2', '#C44D2D', '#234876'] },
+      { id: 'cinema-obsidian', name: 'Cinema Obsidian', desc: 'Darkroom theatrical contrast with crimson accents', defaultFont: 'syne-cinema', swatches: ['#08080A', '#DD0000', '#1A1A21'] },
+      { id: 'clean-editorial', name: 'Clean Editorial', desc: 'Minimalist agency showcase with crisp hairline borders', defaultFont: 'editorial-playfair', swatches: ['#FAFAFA', '#111111', '#E4E4DE'] },
+      { id: 'cyberpunk-neon', name: 'Cyberpunk Neon', desc: 'Futuristic HUD grid, chamfered corners & electric cyan', defaultFont: 'cyber-orbitron', swatches: ['#060714', '#00F0FF', '#FF007A'] },
+      { id: 'swiss-brutalist', name: 'Swiss Brutalist', desc: 'High-impact geometric grid with acid-lime accents', defaultFont: 'grotesk-bold', swatches: ['#E6E6E0', '#C4FF00', '#111111'] },
+      { id: 'royal-emerald', name: 'Royal Emerald', desc: 'Deep velvet emerald & champagne gold luxury finish', defaultFont: 'editorial-playfair', swatches: ['#061A14', '#E2C16B', '#11352A'] }
+    ];
+
+    const FONT_PAIRINGS = [
+      { id: 'royal-cinzel', name: 'Royal Cinzel + Jakarta', heading: "'Cinzel', serif", body: "'Plus Jakarta Sans', sans-serif" },
+      { id: 'editorial-playfair', name: 'Playfair + Inter', heading: "'Playfair Display', serif", body: "'Inter', sans-serif" },
+      { id: 'syne-cinema', name: 'Syne + Manrope', heading: "'Syne', sans-serif", body: "'Manrope', sans-serif" },
+      { id: 'jakarta-modern', name: 'Outfit + Jakarta', heading: "'Outfit', sans-serif", body: "'Plus Jakarta Sans', sans-serif" },
+      { id: 'grotesk-bold', name: 'Space Grotesk + DM Sans', heading: "'Space Grotesk', sans-serif", body: "'DM Sans', sans-serif" },
+      { id: 'bebas-impact', name: 'Bebas Neue + Poppins', heading: "'Bebas Neue', sans-serif", body: "'Poppins', sans-serif" },
+      { id: 'oswald-studio', name: 'Oswald + Lato', heading: "'Oswald', sans-serif", body: "'Lato', sans-serif" },
+      { id: 'gallery-cormorant', name: 'Cormorant + Raleway', heading: "'Cormorant Garamond', serif", body: "'Raleway', sans-serif" },
+      { id: 'retro-pixel', name: 'Silkscreen + Space Mono', heading: "'Silkscreen', monospace", body: "'Space Mono', monospace" },
+      { id: 'comic-bangers', name: 'Bangers + Comic Neue', heading: "'Bangers', cursive", body: "'Comic Neue', cursive" },
+      { id: 'cyber-orbitron', name: 'Orbitron + JetBrains', heading: "'Orbitron', sans-serif", body: "'JetBrains Mono', monospace" }
+    ];
+
+    const PRESET_TOOLS = [
+      { id: 'premiere', name: 'Premiere Pro', tag: 'Editing', badge: 'Pr', bg: '#00005B', fg: '#9999FF' },
+      { id: 'aftereffects', name: 'After Effects', tag: 'VFX & Motion', badge: 'Ae', bg: '#00005B', fg: '#9999FF' },
+      { id: 'davinci', name: 'DaVinci Resolve', tag: 'Color Grading', badge: 'DR', bg: '#161B26', fg: '#38BDF8' },
+      { id: 'photoshop', name: 'Photoshop', tag: 'Thumbnails', badge: 'Ps', bg: '#001E36', fg: '#31A8FF' },
+      { id: 'capcut', name: 'CapCut Pro', tag: 'Viral Reels', badge: 'CC', bg: '#111111', fg: '#FFFFFF' },
+      { id: 'finalcut', name: 'Final Cut Pro', tag: 'Mac Workflow', badge: 'FC', bg: '#1E1B4B', fg: '#F472B6' },
+      { id: 'blender', name: 'Blender 3D', tag: '3D Assets', badge: '3D', bg: '#2B1406', fg: '#FB923C' },
+      { id: 'audition', name: 'Audition', tag: 'Sound Design', badge: 'Au', bg: '#001E36', fg: '#34D399' }
+    ];
+
+    // =========================================================
+    // 2. HELPERS & DEFAULT PORTFOLIO STATE
+    // =========================================================
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function makePlaceholderThumb(title, subtitle, c1, c2, w, h) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#g)"/>
+        <circle cx="${Math.round(w * 0.82)}" cy="${Math.round(h * 0.2)}" r="${Math.round(Math.min(w, h) * 0.22)}" fill="#ffffff" fill-opacity="0.08"/>
+        <circle cx="${Math.round(w * 0.18)}" cy="${Math.round(h * 0.82)}" r="${Math.round(Math.min(w, h) * 0.18)}" fill="#000000" fill-opacity="0.14"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="${Math.round(w * 0.055)}">${escapeHtml(title)}</text>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.78" font-family="sans-serif" font-weight="600" font-size="${Math.round(w * 0.028)}" letter-spacing="2">${escapeHtml(subtitle)}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_AVATAR = makePlaceholderThumb('AV', 'EDITOR', '#8F1922', '#E5A229', 300, 300);
+
+    const DEFAULT_STATE = {
+      theme: 'indian-traditional',
+      mode: 'light',
+      scrollMode: 'silky',
+      fontId: 'royal-cinzel',
+      customFontName: '',
+      customFontData: '',
+      customTradArt: '',
+      profile: {
+        name: 'Arjun Varma',
+        brand: 'ARJUN CUTS',
+        role: 'Cinematic Video Editor, Reels Specialist & Colorist',
+        bio: 'Crafting high-retention YouTube edits, viral 9:16 Reels, and festive wedding & commercial films that stop the scroll and convert viewers into loyal clients.',
+        experience: '4+ Yrs',
+        projects: '180+',
+        clients: '65+',
+        location: 'Hyderabad, India',
+        email: 'arjun.cuts@example.com',
+        whatsapp: '+919876543210',
+        instagram: 'arjuncuts',
+        youtube: 'https://youtube.com',
+        avatar: DEFAULT_AVATAR,
+        banner: ''
+      },
+      enabledPresetTools: ['premiere', 'aftereffects', 'davinci', 'photoshop', 'capcut'],
+      customTools: [],
+      videos: [
+        {
+          id: 'vid-demo-1',
+          title: 'Royal Telugu Wedding Teaser',
+          category: 'Wedding Film',
+          orientation: 'vertical',
+          gdriveUrl: '',
+          notes: '4K S-Log3 graded in DaVinci Resolve with custom sound design.',
+          cover: makePlaceholderThumb('ROYAL WEDDING', '9:16 REEL TEASER', '#8F1922', '#D97706', 450, 800),
+          posX: 50,
+          posY: 50,
+          zoom: 1
+        },
+        {
+          id: 'vid-demo-2',
+          title: 'Luxury Supercar Launch Reel',
+          category: 'Commercial',
+          orientation: 'vertical',
+          gdriveUrl: '',
+          notes: 'Speed-ramped transitions, bass risers & high-contrast LUT.',
+          cover: makePlaceholderThumb('APEX GT-R', '9:16 COMMERCIAL REEL', '#111827', '#DC2626', 450, 800),
+          posX: 50,
+          posY: 50,
+          zoom: 1
+        },
+        {
+          id: 'vid-demo-3',
+          title: 'Creator Growth Retention Hook',
+          category: 'Reels',
+          orientation: 'vertical',
+          gdriveUrl: '',
+          notes: '3D camera tracking & kinetic typography in After Effects.',
+          cover: makePlaceholderThumb('VIRAL HOOK', '9:16 MOTION REEL', '#311042', '#EC4899', 450, 800),
+          posX: 50,
+          posY: 50,
+          zoom: 1
+        },
+        {
+          id: 'vid-demo-4',
+          title: 'Tech Creator Documentary Film',
+          category: 'YouTube',
+          orientation: 'horizontal',
+          gdriveUrl: '',
+          notes: '18-minute storytelling edit with custom 3D map animations.',
+          cover: makePlaceholderThumb('THE FUTURE OF AI', '16:9 YOUTUBE DOCUMENTARY', '#0F172A', '#0284C7', 800, 450),
+          posX: 50,
+          posY: 50,
+          zoom: 1
+        },
+        {
+          id: 'vid-demo-5',
+          title: 'Indie Artist Music Video Cut',
+          category: 'Music Video',
+          orientation: 'horizontal',
+          gdriveUrl: '',
+          notes: 'Film halation, 16mm grain emulation & beat-matched cuts.',
+          cover: makePlaceholderThumb('MIDNIGHT ECHOES', '16:9 MUSIC VIDEO', '#450A0A', '#EA580C', 800, 450),
+          posX: 50,
+          posY: 50,
+          zoom: 1
+        }
+      ],
+      stills: [
+        {
+          id: 'still-demo-1',
+          title: 'Sangeet Golden Hour LUT',
+          category: 'Color Grading',
+          image: makePlaceholderThumb('GOLDEN HOUR', 'DAVINCI COLOR GRADE', '#9A3412', '#EAB308', 800, 600)
+        },
+        {
+          id: 'still-demo-2',
+          title: 'High-CTR Documentary Thumbnail',
+          category: 'YouTube Thumbnail',
+          image: makePlaceholderThumb('HIGH-CTR THUMB', 'PHOTOSHOP COMPOSITE', '#1E293B', '#EF4444', 800, 600)
+        },
+        {
+          id: 'still-demo-3',
+          title: 'Festival Film Title Poster',
+          category: 'Poster Design',
+          image: makePlaceholderThumb('FILM POSTER', 'KEY ART DESIGN', '#4C1D95', '#DB2777', 800, 600)
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'cinefolio_studio_state_v4';
+    let state = cloneObj(DEFAULT_STATE);
+    let isLockedClientMode = false;
+    let isClientPreview = false;
+    let loadedHashEditOnce = false;
+    let editingVideoId = null;
+    let formOrientation = 'vertical';
+    let formCoverData = '';
+    let scrubberObjectUrl = null;
+    let currentFilter = 'all';
+    let currentCategory = 'All';
+
+    // Load Baked State (from exported HTML) or LocalStorage
+    (function loadInitialState() {
+      try {
+        if (window.__BAKED_STATE__) {
+          state = Object.assign(cloneObj(DEFAULT_STATE), window.__BAKED_STATE__);
+          state.profile = Object.assign(cloneObj(DEFAULT_STATE.profile), window.__BAKED_STATE__.profile || {});
+          if (window.__BAKED_MODE__ === 'client') {
+            isLockedClientMode = true;
+          }
+          return;
+        }
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = Object.assign(cloneObj(DEFAULT_STATE), parsed);
+          state.profile = Object.assign(cloneObj(DEFAULT_STATE.profile), parsed.profile || {});
+        }
+      } catch (err) {
+        state = cloneObj(DEFAULT_STATE);
+      }
+    })();
+
+    function persistState() {
+      if (isLockedClientMode) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Storage full — download Editable Backup to keep all large images.');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    // =========================================================
+    // 3. 10 THEMES, DARK/LIGHT MODE & SMOOTH SCROLL ENGINE
+    // =========================================================
+    function populateQuickThemeSelect() {
+      const sel = document.getElementById('quick-theme-select');
+      if (sel) {
+        sel.innerHTML = THEMES.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        sel.value = state.theme;
+      }
+      renderStudioThemes();
+    }
+
+    function renderStudioThemes() {
+      const grid = document.getElementById('studio-themes-grid');
+      if (!grid) return;
+      grid.innerHTML = THEMES.map(t => {
+        const active = state.theme === t.id;
+        return `
+          <button type="button" onclick="setTheme('${t.id}', true)"
+            class="p-3 rounded-2xl border text-left transition ${active ? 'bg-red-600/15 border-red-500 ring-1 ring-red-500' : 'bg-zinc-900 border-zinc-800 hover:border-zinc-700'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</span>
+              <span class="flex items-center gap-1 shrink-0">
+                ${t.swatches.map(c => `<span class="w-3 h-3 rounded-full border border-white/20" style="background:${c};"></span>`).join('')}
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-400 leading-snug">${escapeHtml(t.desc)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setTheme(themeId, switchDefaultFont) {
+      const found = THEMES.find(t => t.id === themeId) || THEMES[0];
+      state.theme = found.id;
+      document.documentElement.setAttribute('data-theme', found.id);
+
+      const sel = document.getElementById('quick-theme-select');
+      if (sel) sel.value = found.id;
+
+      const tradBox = document.getElementById('trad-art-upload-box');
+      if (tradBox) tradBox.classList.toggle('hidden', found.id !== 'indian-traditional');
+
+      if (switchDefaultFont && !state.customFontData && found.defaultFont) {
+        setFontPairing(found.defaultFont, true);
+      }
+
+      renderStudioThemes();
+      persistState();
+    }
+
+    function setMode(mode) {
+      state.mode = mode === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', state.mode);
+
+      const icon = document.getElementById('mode-icon');
+      const label = document.getElementById('mode-label');
+      if (icon) icon.textContent = state.mode === 'dark' ? '🌙' : '☀️';
+      if (label) label.textContent = state.mode === 'dark' ? 'Dark' : 'Light';
+
+      document.querySelectorAll('.mode-studio-btn').forEach(btn => {
+        const active = btn.dataset.mbtn === state.mode;
+        btn.className = 'mode-studio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ' +
+          (active ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white');
+      });
+
+      persistState();
+    }
+
+    function toggleMode() {
+      setMode(state.mode === 'dark' ? 'light' : 'dark');
+    }
+
+    function renderScrollModeButtons() {
+      document.querySelectorAll('.smode-btn').forEach(btn => {
+        const active = btn.dataset.smode === state.scrollMode;
+        btn.className = 'smode-btn py-2 px-3 rounded-xl border text-xs font-bold transition ' +
+          (active ? 'bg-red-600/20 border-red-500 text-white' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white');
+      });
+    }
+
+    function setScrollMode(mode) {
+      state.scrollMode = mode;
+      renderScrollModeButtons();
+      persistState();
+      showToast('Scroll feel: ' + mode.toUpperCase());
+    }
+
+    // Butter-smooth inertial wheel scroll engine
+    (function initSmoothScroll() {
+      let currentY = window.scrollY;
+      let targetY = window.scrollY;
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('wheel', (e) => {
+        if (state.scrollMode === 'native') return;
+        if (e.ctrlKey || e.metaKey) return;
+        if (e.target && e.target.closest && e.target.closest('.allow-native-scroll')) return;
+
+        e.preventDefault();
+        if (!ticking) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+
+        const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        targetY = Math.max(0, Math.min(maxScroll, targetY + delta));
+
+        if (!ticking) {
+          ticking = true;
+          const step = () => {
+            const ease = state.scrollMode === 'crisp' ? 0.22 : 0.11;
+            const diff = targetY - currentY;
+            if (Math.abs(diff) < 0.5) {
+              currentY = targetY;
+              window.scrollTo(0, currentY);
+              ticking = false;
+              return;
+            }
+            currentY += diff * ease;
+            window.scrollTo(0, currentY);
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      }, { passive: false });
+    })();
+
+    // =========================================================
+    // 4. 10 FONT PAIRINGS & CUSTOM FONT UPLOAD
+    // =========================================================
+    function setFontPairing(fontId, skipPersist) {
+      const pair = FONT_PAIRINGS.find(f => f.id === fontId) || FONT_PAIRINGS[0];
+      state.fontId = pair.id;
+      document.documentElement.style.setProperty('--font-heading', pair.heading);
+      document.documentElement.style.setProperty('--font-body', pair.body);
+      renderStudioFonts();
+      if (!skipPersist) persistState();
+    }
+
+    function renderStudioFonts() {
+      const grid = document.getElementById('studio-fonts-grid');
+      if (!grid) return;
+      grid.innerHTML = FONT_PAIRINGS.map(f => {
+        const active = !state.customFontData && state.fontId === f.id;
+        return `
+          <button type="button" onclick="state.customFontData=''; setFontPairing('${f.id}', false)"
+            class="p-3 rounded-xl border text-left transition ${active ? 'bg-red-600/15 border-red-500 text-white' : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700'}">
+            <div class="text-sm font-bold truncate" style="font-family:${f.heading};">${escapeHtml(f.name)}</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5 truncate" style="font-family:${f.body};">Cinematic Visual Storytelling</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleCustomFontUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.customFontData = ev.target.result;
+        state.customFontName = file.name.replace(/\.[^.]+$/, '');
+        applySavedCustomFont();
+        persistState();
+        showToast('Custom font applied!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applySavedCustomFont() {
+      if (!state.customFontData) return;
+      let styleEl = document.getElementById('custom-uploaded-font-style');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'custom-uploaded-font-style';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = `@font-face { font-family: 'UserCustomHeadingFont'; src: url('${state.customFontData}'); font-display: swap; }`;
+      document.documentElement.style.setProperty('--font-heading', "'UserCustomHeadingFont', sans-serif");
+      const status = document.getElementById('custom-font-status');
+      if (status) status.textContent = 'Active: ' + (state.customFontName || 'Custom Font');
+      renderStudioFonts();
+    }
+
+    // =========================================================
+    // 5. PROFILE, CONTACT & CUSTOM TRADITIONAL ARTWORK
+    // =========================================================
+    function renderProfile() {
+      const p = state.profile;
+      const initial = (p.brand || p.name || 'A').trim().charAt(0).toUpperCase();
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+
+      setTxt('nav-brand-initial', initial);
+      setTxt('nav-brand-name', p.brand || p.name);
+      setTxt('nav-brand-sub', p.role);
+      setTxt('hero-name', p.name);
+      setTxt('hero-role', p.role);
+      setTxt('hero-bio', p.bio);
+      setTxt('stat-exp', p.experience);
+      setTxt('stat-projects', p.projects);
+      setTxt('stat-clients', p.clients);
+      setTxt('hero-location', p.location);
+      setTxt('footer-name', p.name);
+      setTxt('footer-year', new Date().getFullYear());
+
+      const avatarEl = document.getElementById('hero-avatar');
+      if (avatarEl) {
+        avatarEl.src = resolveImageUrl(p.avatar) || DEFAULT_AVATAR;
+      }
+
+      const bannerEl = document.getElementById('hero-banner-bg');
+      if (bannerEl) {
+        if (p.banner) {
+          bannerEl.style.backgroundImage = `url('${resolveImageUrl(p.banner)}')`;
+          bannerEl.classList.remove('hidden');
+        } else {
+          bannerEl.classList.add('hidden');
+        }
+      }
+
+      // Render Contact Buttons
+      const contactWrap = document.getElementById('contact-buttons');
+      if (contactWrap) {
+        const btns = [];
+        if (p.email) {
+          btns.push(`<a href="mailto:${escapeHtml(p.email)}" class="px-6 py-3 theme-btn-primary text-xs sm:text-sm font-bold">Email: ${escapeHtml(p.email)}</a>`);
+        }
+        if (p.whatsapp) {
+          const cleanWa = p.whatsapp.replace(/[^0-9]/g, '');
+          btns.push(`<a href="https://wa.me/${cleanWa}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 theme-btn-secondary text-xs sm:text-sm font-bold">WhatsApp Chat ↗</a>`);
+        }
+        if (p.instagram) {
+          const handle = p.instagram.replace(/^@/, '');
+          btns.push(`<a href="https://instagram.com/${escapeHtml(handle)}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 theme-btn-secondary text-xs sm:text-sm font-bold">Instagram @${escapeHtml(handle)} ↗</a>`);
+        }
+        if (p.youtube) {
+          btns.push(`<a href="${escapeHtml(p.youtube)}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 theme-btn-secondary text-xs sm:text-sm font-bold">YouTube Channel ↗</a>`);
+        }
+        contactWrap.innerHTML = btns.join('');
+      }
+
+      // Populate Studio Inputs
+      setVal('inp-name', p.name);
+      setVal('inp-brand', p.brand);
+      setVal('inp-role', p.role);
+      setVal('inp-bio', p.bio);
+      setVal('inp-exp', p.experience);
+      setVal('inp-projects', p.projects);
+      setVal('inp-clients', p.clients);
+      setVal('inp-location', p.location);
+      setVal('inp-email', p.email);
+      setVal('inp-whatsapp', p.whatsapp);
+      setVal('inp-instagram', p.instagram);
+      setVal('inp-youtube', p.youtube);
+    }
+
+    function updateProfileField(field, value) {
+      state.profile[field] = value;
+      renderProfile();
+      persistState();
+    }
+
+    async function handleProfileImageUpload(e, target) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImage(file, target === 'banner' ? 1400 : 500, 0.85);
+        state.profile[target] = dataUrl;
+        renderProfile();
+        persistState();
+        showToast(target === 'banner' ? 'Hero banner updated!' : 'Profile photo updated!');
+      } catch (err) {
+        showToast('Could not read image file.');
+      }
+    }
+
+    function renderCustomTradArtwork() {
+      const img = document.getElementById('trad-custom-art-img');
+      const svg = document.getElementById('trad-default-art-svg');
+      if (!img || !svg) return;
+      if (state.customTradArt) {
+        img.src = resolveImageUrl(state.customTradArt);
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        svg.classList.remove('hidden');
+      }
+    }
+
+    async function handleCustomTradArtwork(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        state.customTradArt = await compressImage(file, 900, 0.86);
+        renderCustomTradArtwork();
+        persistState();
+        showToast('Traditional hero artwork updated!');
+      } catch (err) {
+        showToast('Could not load artwork image.');
+      }
+    }
+
+    function resetCustomTradArtwork() {
+      state.customTradArt = '';
+      const inp = document.getElementById('trad-art-input');
+      if (inp) inp.value = '';
+      renderCustomTradArtwork();
+      persistState();
+      showToast('Restored default 3D celebration artwork.');
+    }
+
+    // =========================================================
+    // 6. EDITING ARSENAL (PRESET + CUSTOM PNG UPLOAD)
+    // =========================================================
+    function renderTools() {
+      const strip = document.getElementById('tools-strip');
+      const presetGrid = document.getElementById('studio-preset-tools-grid');
+      const customList = document.getElementById('studio-custom-tools-list');
+      const customCount = document.getElementById('custom-tools-count');
+
+      const activePresets = PRESET_TOOLS.filter(t => (state.enabledPresetTools || []).includes(t.id));
+      const customs = state.customTools || [];
+
+      if (strip) {
+        const presetHtml = activePresets.map(t => `
+          <div class="px-3.5 py-2 theme-card flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-heading font-extrabold text-xs shrink-0" style="background:${t.bg}; color:${t.fg};">${t.badge}</span>
+            <div class="text-left leading-tight">
+              <div class="text-xs font-bold" style="color: var(--retro-card-text, var(--text));">${escapeHtml(t.name)}</div>
+              <div class="text-[10px] theme-muted">${escapeHtml(t.tag)}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const customHtml = customs.map(t => `
+          <div class="px-3.5 py-2 theme-card flex items-center gap-2.5">
+            <img src="${resolveImageUrl(t.image)}" alt="${escapeHtml(t.name)}" class="w-8 h-8 rounded-lg object-contain shrink-0" />
+            <div class="text-left leading-tight">
+              <div class="text-xs font-bold" style="color: var(--retro-card-text, var(--text));">${escapeHtml(t.name)}</div>
+              <div class="text-[10px] theme-muted">${escapeHtml(t.tag || 'Tool')}</div>
+            </div>
+          </div>
+        `).join('');
+
+        strip.innerHTML = presetHtml + customHtml;
+      }
+
+      if (presetGrid) {
+        presetGrid.innerHTML = PRESET_TOOLS.map(t => {
+          const enabled = (state.enabledPresetTools || []).includes(t.id);
+          return `
+            <button type="button" onclick="togglePresetTool('${t.id}')"
+              class="p-2.5 rounded-xl border flex items-center justify-between gap-2 text-left transition ${enabled ? 'bg-red-600/15 border-red-500 text-white' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-[11px] shrink-0" style="background:${t.bg}; color:${t.fg};">${t.badge}</span>
+                <span class="text-xs font-bold truncate">${escapeHtml(t.name)}</span>
+              </div>
+              <span class="text-xs font-bold shrink-0">${enabled ? '✓' : '+'}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (customCount) customCount.textContent = customs.length;
+      if (customList) {
+        customList.innerHTML = customs.length ? customs.map(t => `
+          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${resolveImageUrl(t.image)}" class="w-8 h-8 rounded-lg object-contain bg-zinc-950 p-1 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</div>
+                <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(t.tag || 'Custom Tool')}</div>
+              </div>
+            </div>
+            <button onclick="deleteCustomTool('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold hover:bg-red-500/25 shrink-0">Remove</button>
+          </div>
+        `).join('') : '<p class="text-xs text-zinc-500">No custom tool icons uploaded yet.</p>';
+      }
+    }
+
+    function togglePresetTool(id) {
+      const list = state.enabledPresetTools || [];
+      if (list.includes(id)) {
+        state.enabledPresetTools = list.filter(x => x !== id);
+      } else {
+        state.enabledPresetTools = [...list, id];
+      }
+      renderTools();
+      persistState();
+    }
+
+    async function addCustomTool() {
+      const fileInp = document.getElementById('custom-tool-img');
+      const nameInp = document.getElementById('custom-tool-name');
+      const tagInp = document.getElementById('custom-tool-tag');
+      const name = (nameInp.value || '').trim();
+      const tag = (tagInp.value || '').trim() || 'Editing Tool';
+
+      if (!name) {
+        showToast('Please enter a tool name.');
+        return;
+      }
+
+      let image = makePlaceholderThumb(name.slice(0, 2).toUpperCase(), '', '#1F2937', '#EF4444', 120, 120);
+      if (fileInp && fileInp.files && fileInp.files[0]) {
+        try {
+          image = await compressImage(fileInp.files[0], 240, 0.9);
+        } catch (err) {
+          showToast('Could not read tool icon image.');
+          return;
+        }
+      }
+
+      state.customTools.push({ id: 'ctool-' + Date.now(), name, tag, image });
+      if (fileInp) fileInp.value = '';
+      if (nameInp) nameInp.value = '';
+      if (tagInp) tagInp.value = '';
+
+      renderTools();
+      persistState();
+      showToast('Custom tool added!');
+    }
+
+    function deleteCustomTool(id) {
+      state.customTools = (state.customTools || []).filter(t => t.id !== id);
+      renderTools();
+      persistState();
+      showToast('Custom tool removed.');
+    }
+
+    // =========================================================
+    // 7. PORTFOLIO SHOWCASE RENDERING & FILTERING
+    // =========================================================
+    function setFilter(filter) {
+      currentFilter = filter;
+      renderPortfolio();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderPortfolio();
+    }
+
+    function renderPortfolio() {
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const active = btn.dataset.filter === currentFilter;
+        if (active) {
+          btn.style.backgroundColor = 'var(--accent)';
+          btn.style.color = 'var(--accent-text)';
+          btn.style.borderRadius = 'var(--radius-sm)';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = '';
+        }
+      });
+
+      const allCats = new Set(['All']);
+      (state.videos || []).forEach(v => { if (v.category) allCats.add(v.category); });
+      (state.stills || []).forEach(s => { if (s.category) allCats.add(s.category); });
+      if (!allCats.has(currentCategory)) currentCategory = 'All';
+
+      const catPills = document.getElementById('category-pills');
+      if (catPills) {
+        catPills.innerHTML = Array.from(allCats).map(cat => {
+          const active = cat === currentCategory;
+          const style = active
+            ? 'background-color: var(--accent); color: var(--accent-text); border-color: var(--accent);'
+            : 'background-color: var(--bg-surface); color: var(--text); border-color: var(--border);';
+          return `<button onclick="setCategory('${escapeHtml(cat)}')" style="${style}" class="px-3.5 py-1.5 border text-xs font-bold rounded-full transition">${escapeHtml(cat)}</button>`;
+        }).join('');
+      }
+
+      const matchCat = (item) => currentCategory === 'All' || item.category === currentCategory;
+
+      const verticalVideos = (currentFilter === 'all' || currentFilter === 'vertical')
+        ? (state.videos || []).filter(v => v.orientation === 'vertical' && matchCat(v))
+        : [];
+      const horizontalVideos = (currentFilter === 'all' || currentFilter === 'horizontal')
+        ? (state.videos || []).filter(v => v.orientation === 'horizontal' && matchCat(v))
+        : [];
+      const stillsList = (currentFilter === 'all' || currentFilter === 'stills')
+        ? (state.stills || []).filter(matchCat)
+        : [];
+
+      const secVert = document.getElementById('section-vertical');
+      const gridVert = document.getElementById('grid-vertical');
+      if (secVert && gridVert) {
+        secVert.classList.toggle('hidden', verticalVideos.length === 0);
+        gridVert.innerHTML = verticalVideos.map(v => `
+          <article onclick="openVideoLightbox('${escapeHtml(v.id)}')" class="theme-card overflow-hidden cursor-pointer group flex flex-col">
+            <div class="relative aspect-[9/16] bg-zinc-950 overflow-hidden">
+              <img src="${resolveImageUrl(v.cover)}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async"
+                style="object-position:${v.posX ?? 50}% ${v.posY ?? 50}%; transform:scale(${v.zoom ?? 1});"
+                class="media-thumb-wrap w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-sm">
+                ${escapeHtml(v.category)}
+              </span>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-transform group-hover:scale-110" style="background: var(--accent); color: var(--accent-text);">
+                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="p-3.5">
+              <h4 class="font-heading font-bold text-sm truncate">${escapeHtml(v.title)}</h4>
+              ${v.notes ? `<p class="text-[11px] theme-muted truncate mt-0.5">${escapeHtml(v.notes)}</p>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const secHoriz = document.getElementById('section-horizontal');
+      const gridHoriz = document.getElementById('grid-horizontal');
+      if (secHoriz && gridHoriz) {
+        secHoriz.classList.toggle('hidden', horizontalVideos.length === 0);
+        gridHoriz.innerHTML = horizontalVideos.map(v => `
+          <article onclick="openVideoLightbox('${escapeHtml(v.id)}')" class="theme-card overflow-hidden cursor-pointer group flex flex-col">
+            <div class="relative aspect-video bg-zinc-950 overflow-hidden">
+              <img src="${resolveImageUrl(v.cover)}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async"
+                style="object-position:${v.posX ?? 50}% ${v.posY ?? 50}%; transform:scale(${v.zoom ?? 1});"
+                class="media-thumb-wrap w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-sm">
+                ${escapeHtml(v.category)}
+              </span>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="w-13 h-13 p-3.5 rounded-full flex items-center justify-center shadow-xl transition-transform group-hover:scale-110" style="background: var(--accent); color: var(--accent-text);">
+                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-heading font-bold text-base truncate">${escapeHtml(v.title)}</h4>
+              ${v.notes ? `<p class="text-xs theme-muted line-clamp-2 mt-1">${escapeHtml(v.notes)}</p>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const secStills = document.getElementById('section-stills');
+      const gridStills = document.getElementById('grid-stills');
+      if (secStills && gridStills) {
+        secStills.classList.toggle('hidden', stillsList.length === 0);
+        gridStills.innerHTML = stillsList.map(s => `
+          <article onclick="openImageLightbox('${escapeHtml(s.id)}')" class="theme-card overflow-hidden cursor-pointer group flex flex-col">
+            <div class="relative aspect-[4/3] bg-zinc-950 overflow-hidden">
+              <img src="${resolveImageUrl(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" decoding="async"
+                class="media-thumb-wrap w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-sm">
+                ${escapeHtml(s.category)}
+              </span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-heading font-bold text-sm sm:text-base truncate">${escapeHtml(s.title)}</h4>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const emptyMsg = document.getElementById('empty-portfolio-msg');
+      if (emptyMsg) {
+        const isEmpty = verticalVideos.length === 0 && horizontalVideos.length === 0 && stillsList.length === 0;
+        emptyMsg.classList.toggle('hidden', !isEmpty);
+      }
+
+      observeReveals();
+    }
+
+    // =========================================================
+    // 8. VIDEO ORIENTATION HELPER
+    // =========================================================
+    function setFormOrientation(orient) {
+      formOrientation = orient === 'horizontal' ? 'horizontal' : 'vertical';
+      const vBtn = document.getElementById('orient-btn-vertical');
+      const hBtn = document.getElementById('orient-btn-horizontal');
+      const frame = document.getElementById('cover-preview-frame');
+      const badge = document.getElementById('cover-preview-badge');
+      const previewImg = document.getElementById('cover-preview-img');
+
+      if (vBtn) {
+        vBtn.className = 'py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition ' +
+          (formOrientation === 'vertical' ? 'bg-red-600/20 border-red-500 text-white' : 'bg-zinc-950 border-zinc-800 text-zinc-400');
+      }
+      if (hBtn) {
+        hBtn.className = 'py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition ' +
+          (formOrientation === 'horizontal' ? 'bg-red-600/20 border-red-500 text-white' : 'bg-zinc-950 border-zinc-800 text-zinc-400');
+      }
+      if (frame) {
+        frame.className = formOrientation === 'vertical'
+          ? 'w-36 aspect-[9/16] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-700 relative shadow-lg'
+          : 'w-56 aspect-video rounded-xl overflow-hidden bg-zinc-900 border border-zinc-700 relative shadow-lg';
+      }
+      if (badge) badge.textContent = formOrientation === 'vertical' ? '9:16' : '16:9';
+      if (previewImg && !formCoverData) {
+        previewImg.src = formOrientation === 'vertical'
+          ? makePlaceholderThumb('COVER', '9:16 REEL', '#27272A', '#DC2626', 360, 640)
+          : makePlaceholderThumb('COVER', '16:9 VIDEO', '#27272A', '#DC2626', 640, 360);
+      }
+    }
+
+    // =========================================================
+    // 9. INDIAN TRADITIONAL 3D PARALLAX INTERACTION
+    // =========================================================
+    function initTraditional3D() {
+      const hero = document.getElementById('hero-section');
+      const diorama = document.getElementById('trad-diorama-wrap');
+      if (!hero || !diorama) return;
+
+      let rafPending = false;
+      hero.addEventListener('mousemove', (e) => {
+        if (document.documentElement.getAttribute('data-theme') !== 'indian-traditional') {
+          diorama.style.transform = '';
+          return;
+        }
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          const rect = hero.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          diorama.style.transform = `rotateY(${(nx * 3.2).toFixed(2)}deg) rotateX(${(-ny * 2.4).toFixed(2)}deg)`;
+          rafPending = false;
+        });
+      }, { passive: true });
+
+      hero.addEventListener('mouseleave', () => {
+        diorama.style.transform = '';
+      }, { passive: true });
+    }
+
+    // =========================================================
+    // 10. UNIVERSAL IMAGE PROCESSOR (HEIC/HEIF + ALL FORMATS)
+    // =========================================================
+    function ensureHeicConverter() {
+      if (typeof window.heic2any === 'function') return Promise.resolve(window.heic2any);
+      return new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[src*="heic2any"]');
+        if (existing) {
+          existing.addEventListener('load', () => resolve(window.heic2any));
+          existing.addEventListener('error', () => reject(new Error('HEIC converter failed to load')));
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+        s.onload = () => resolve(window.heic2any);
+        s.onerror = () => reject(new Error('HEIC converter failed to load'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Blob read failed'));
+        reader.onload = (ev) => resolve(ev.target.result);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function renderBlobOnCanvas(blob, maxDim, quality, keepAlpha) {
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error('Browser could not decode image'));
+        };
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width || maxDim;
+            let h = img.naturalHeight || img.height || maxDim;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, w);
+            canvas.height = Math.max(1, h);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(objUrl);
+            resolve(canvas.toDataURL(keepAlpha ? 'image/png' : 'image/jpeg', quality || 0.85));
+          } catch (err) {
+            URL.revokeObjectURL(objUrl);
+            reject(err);
+          }
+        };
+        img.src = objUrl;
+      });
+    }
+
+    async function compressImage(file, maxDim, quality) {
+      if (!file) throw new Error('No file selected');
+      const fileName = file.name || '';
+      const fileType = (file.type || '').toLowerCase();
+
+      // Direct SVG support without raster loss
+      if (fileType === 'image/svg+xml' || /\.svg$/i.test(fileName)) {
+        return await blobToDataUrl(file);
+      }
+
+      const isExplicitHeic =
+        fileType === 'image/heic' ||
+        fileType === 'image/heif' ||
+        /\.(heic|heif)$/i.test(fileName);
+
+      const keepAlpha =
+        /image\/(png|webp|gif|avif)/i.test(fileType) ||
+        /\.(png|webp|gif|avif)$/i.test(fileName);
+
+      if (isExplicitHeic) {
+        showToast('Converting HEIC photo...');
+        const converter = await ensureHeicConverter();
+        const converted = await converter({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+        const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
+        return await renderBlobOnCanvas(jpegBlob, maxDim, quality, false);
+      }
+
+      // Try standard browser decode first; if it fails (e.g. mislabeled HEIC/HEIF), fall back to heic2any
+      try {
+        return await renderBlobOnCanvas(file, maxDim, quality, keepAlpha);
+      } catch (decodeErr) {
+        try {
+          showToast('Converting image format...');
+          const converter = await ensureHeicConverter();
+          const converted = await converter({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+          const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
+          return await renderBlobOnCanvas(jpegBlob, maxDim, quality, false);
+        } catch (fallbackErr) {
+          throw decodeErr;
+        }
+      }
+    }
+
+    function switchCoverTab(tab) {
+      ['upload', 'scrubber', 'gdrive'].forEach(t => {
+        const panel = document.getElementById('ctab-' + t);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.cover-tab').forEach(btn => {
+        const active = btn.dataset.ctab === tab;
+        btn.className = 'cover-tab py-1.5 px-2 rounded-lg text-[11px] font-bold transition ' +
+          (active ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white');
+      });
+    }
+
+    async function handleCustomCoverUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        formCoverData = await compressImage(file, 900, 0.85);
+        const previewImg = document.getElementById('cover-preview-img');
+        if (previewImg) previewImg.src = formCoverData;
+        showToast('Custom cover loaded!');
+      } catch (err) {
+        showToast('Could not read cover image.');
+      }
+    }
+
+    function loadLocalVideoForScrubber(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (scrubberObjectUrl) URL.revokeObjectURL(scrubberObjectUrl);
+      scrubberObjectUrl = URL.createObjectURL(file);
+
+      const video = document.getElementById('scrubber-video');
+      const workspace = document.getElementById('scrubber-workspace');
+      const slider = document.getElementById('scrubber-slider');
+      const strip = document.getElementById('filmstrip-frames');
+      if (!video || !workspace || !slider || !strip) return;
+
+      video.src = scrubberObjectUrl;
+      video.onloadedmetadata = async function () {
+        const dur = video.duration || 1;
+        slider.min = 0;
+        slider.max = dur;
+        slider.step = Math.max(0.05, dur / 200);
+        slider.value = 0;
+        workspace.classList.remove('hidden');
+
+        // Build 8-frame filmstrip preview
+        strip.innerHTML = '';
+        const count = 8;
+        const canvas = document.createElement('canvas');
+        canvas.width = 96;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+
+        for (let i = 0; i < count; i++) {
+          const t = (dur * i) / count;
+          await new Promise(resolve => {
+            const onSeek = () => {
+              video.removeEventListener('seeked', onSeek);
+              try {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL('image/jpeg', 0.65);
+                img.className = 'h-full flex-1 object-cover border-r border-black/40 last:border-r-0';
+                strip.appendChild(img);
+              } catch (err) {}
+              resolve();
+            };
+            video.addEventListener('seeked', onSeek);
+            video.currentTime = Math.min(dur - 0.05, Math.max(0, t));
+          });
+        }
+        video.currentTime = 0;
+      };
+    }
+
+    function onScrubVideo(val) {
+      const video = document.getElementById('scrubber-video');
+      const timeLbl = document.getElementById('scrubber-time');
+      const t = parseFloat(val) || 0;
+      if (timeLbl) {
+        const mins = Math.floor(t / 60).toString().padStart(2, '0');
+        const secs = (t % 60).toFixed(1).padStart(4, '0');
+        timeLbl.textContent = `${mins}:${secs}`;
+      }
+      if (!video || !video.duration) return;
+      video.onseeked = function () {
+        try {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 480 / Math.max(video.videoWidth || 480, video.videoHeight || 480));
+          canvas.width = Math.round((video.videoWidth || 480) * scale);
+          canvas.height = Math.round((video.videoHeight || 480) * scale);
+          canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+          const previewImg = document.getElementById('cover-preview-img');
+          if (previewImg) previewImg.src = canvas.toDataURL('image/jpeg', 0.8);
+        } catch (err) {}
+      };
+      video.currentTime = t;
+    }
+
+    function captureScrubberFrame() {
+      const video = document.getElementById('scrubber-video');
+      if (!video || !video.videoWidth) {
+        showToast('Select a local video file first to scrub frames.');
+        return;
+      }
+      const maxDim = 900;
+      let w = video.videoWidth;
+      let h = video.videoHeight;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(video, 0, 0, w, h);
+      formCoverData = canvas.toDataURL('image/jpeg', 0.85);
+      const previewImg = document.getElementById('cover-preview-img');
+      if (previewImg) previewImg.src = formCoverData;
+      showToast('Video frame captured as cover!');
+    }
+
+    function fetchGDriveCoverPreview() {
+      const url = (document.getElementById('vid-gdrive-url').value || '').trim();
+      const id = extractGDriveId(url);
+      if (!id) {
+        showToast('Paste a valid Google Drive video link above first.');
+        return;
+      }
+      formCoverData = `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+      const previewImg = document.getElementById('cover-preview-img');
+      if (previewImg) {
+        previewImg.dataset.fallbackTries = '0';
+        previewImg.dataset.origSrc = url;
+        previewImg.src = formCoverData;
+        previewImg.onerror = function () { handleImgError(this); };
+      }
+      showToast('Google Drive thumbnail loaded!');
+    }
+
+    function updateCoverFraming() {
+      const posX = document.getElementById('cover-pos-x').value;
+      const posY = document.getElementById('cover-pos-y').value;
+      const zoom = document.getElementById('cover-zoom').value;
+
+      const lblX = document.getElementById('lbl-pos-x');
+      const lblY = document.getElementById('lbl-pos-y');
+      const lblZ = document.getElementById('lbl-zoom');
+      if (lblX) lblX.textContent = posX + '%';
+      if (lblY) lblY.textContent = posY + '%';
+      if (lblZ) lblZ.textContent = Number(zoom).toFixed(2) + 'x';
+
+      const previewImg = document.getElementById('cover-preview-img');
+      if (previewImg) {
+        previewImg.style.objectPosition = `${posX}% ${posY}%`;
+        previewImg.style.transform = `scale(${zoom})`;
+      }
+    }
+
+    function saveVideoItem() {
+      const title = (document.getElementById('vid-title').value || '').trim();
+      if (!title) {
+        showToast('Please enter a Project Title.');
+        return;
+      }
+      const category = document.getElementById('vid-category').value || 'Reels';
+      const gdriveUrl = (document.getElementById('vid-gdrive-url').value || '').trim();
+      const notes = (document.getElementById('vid-notes').value || '').trim();
+      const posX = Number(document.getElementById('cover-pos-x').value) || 50;
+      const posY = Number(document.getElementById('cover-pos-y').value) || 50;
+      const zoom = Number(document.getElementById('cover-zoom').value) || 1;
+
+      const cover = formCoverData || (formOrientation === 'vertical'
+        ? makePlaceholderThumb(title.toUpperCase(), '9:16 REEL', '#8F1922', '#D97706', 450, 800)
+        : makePlaceholderThumb(title.toUpperCase(), '16:9 VIDEO', '#1E1B4B', '#E11D48', 800, 450));
+
+      if (editingVideoId) {
+        const idx = state.videos.findIndex(v => v.id === editingVideoId);
+        if (idx >= 0) {
+          state.videos[idx] = {
+            ...state.videos[idx],
+            title, category, orientation: formOrientation, gdriveUrl, notes, cover, posX, posY, zoom
+          };
+        }
+        showToast('Video updated!');
+      } else {
+        state.videos.unshift({
+          id: 'vid-' + Date.now(),
+          title, category, orientation: formOrientation, gdriveUrl, notes, cover, posX, posY, zoom
+        });
+        showToast('Video added to portfolio!');
+      }
+
+      persistState();
+      resetVideoForm();
+      renderPortfolio();
+      renderStudioVideosList();
+    }
+
+    function editVideo(id) {
+      const v = state.videos.find(item => item.id === id);
+      if (!v) return;
+      editingVideoId = v.id;
+      formCoverData = v.cover || '';
+
+      document.getElementById('vid-title').value = v.title || '';
+      document.getElementById('vid-category').value = v.category || 'Reels';
+      document.getElementById('vid-gdrive-url').value = v.gdriveUrl || '';
+      document.getElementById('vid-notes').value = v.notes || '';
+      document.getElementById('cover-pos-x').value = v.posX ?? 50;
+      document.getElementById('cover-pos-y').value = v.posY ?? 50;
+      document.getElementById('cover-zoom').value = v.zoom ?? 1;
+
+      setFormOrientation(v.orientation || 'vertical');
+      const previewImg = document.getElementById('cover-preview-img');
+      if (previewImg && formCoverData) previewImg.src = resolveImageUrl(formCoverData);
+      updateCoverFraming();
+
+      document.getElementById('video-form-heading').textContent = 'Edit Video Project';
+      document.getElementById('save-video-btn').textContent = '✓ Save Video Changes';
+      document.getElementById('cancel-edit-vid-btn').classList.remove('hidden');
+
+      switchStudioTab('videos');
+      openStudio();
+    }
+
+    function deleteVideo(id) {
+      state.videos = state.videos.filter(v => v.id !== id);
+      if (editingVideoId === id) resetVideoForm();
+      persistState();
+      renderPortfolio();
+      renderStudioVideosList();
+      showToast('Video removed.');
+    }
+
+    function resetVideoForm() {
+      editingVideoId = null;
+      formCoverData = '';
+      ['vid-title', 'vid-gdrive-url', 'vid-notes', 'custom-cover-input', 'local-video-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const ws = document.getElementById('scrubber-workspace');
+      if (ws) ws.classList.add('hidden');
+      document.getElementById('cover-pos-x').value = 50;
+      document.getElementById('cover-pos-y').value = 50;
+      document.getElementById('cover-zoom').value = 1;
+      setFormOrientation('vertical');
+      updateCoverFraming();
+
+      document.getElementById('video-form-heading').textContent = 'Add Video & Select Cover';
+      document.getElementById('save-video-btn').textContent = '+ Add Video to Portfolio';
+      document.getElementById('cancel-edit-vid-btn').classList.add('hidden');
+    }
+
+    function renderStudioVideosList() {
+      const list = document.getElementById('studio-videos-list');
+      const count = document.getElementById('studio-vid-count');
+      const videos = state.videos || [];
+      if (count) count.textContent = videos.length;
+      if (!list) return;
+
+      list.innerHTML = videos.length ? videos.map(v => `
+        <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${resolveImageUrl(v.cover)}" class="w-11 h-14 rounded-lg object-cover bg-zinc-950 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(v.title)}</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">${v.orientation === 'vertical' ? '9:16 Reel' : '16:9 Video'} • ${escapeHtml(v.category)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editVideo('${escapeHtml(v.id)}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-200 text-[11px] font-bold hover:bg-zinc-700">Edit</button>
+            <button onclick="deleteVideo('${escapeHtml(v.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold hover:bg-red-500/25">Delete</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-zinc-500">No videos added yet.</p>';
+    }
+
+    // =========================================================
+    // 15. STILLS & POSTERS GALLERY MANAGEMENT
+    // =========================================================
+    let pendingStillData = '';
+
+    async function previewStillFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        pendingStillData = await compressImage(file, 1100, 0.85);
+        const wrap = document.getElementById('still-live-preview-wrap');
+        const img = document.getElementById('still-live-preview-img');
+        if (img) img.src = pendingStillData;
+        if (wrap) wrap.classList.remove('hidden');
+      } catch (err) {
+        showToast('Could not read still image.');
+      }
+    }
+
+    function addGalleryImage() {
+      const titleInp = document.getElementById('still-title');
+      const catSel = document.getElementById('still-category');
+      const fileInp = document.getElementById('still-file-input');
+      const title = (titleInp.value || '').trim();
+
+      if (!pendingStillData) {
+        showToast('Please select an image file first.');
+        return;
+      }
+      if (!title) {
+        showToast('Please enter a title for the still/poster.');
+        return;
+      }
+
+      state.stills.unshift({
+        id: 'still-' + Date.now(),
+        title,
+        category: catSel.value || 'Color Grading',
+        image: pendingStillData
+      });
+
+      pendingStillData = '';
+      if (titleInp) titleInp.value = '';
+      if (fileInp) fileInp.value = '';
+      const wrap = document.getElementById('still-live-preview-wrap');
+      if (wrap) wrap.classList.add('hidden');
+
+      persistState();
+      renderPortfolio();
+      renderStudioStillsList();
+      showToast('Added to Stills Gallery!');
+    }
+
+    function deleteStill(id) {
+      state.stills = state.stills.filter(s => s.id !== id);
+      persistState();
+      renderPortfolio();
+      renderStudioStillsList();
+      showToast('Still removed.');
+    }
+
+    function renderStudioStillsList() {
+      const list = document.getElementById('studio-stills-list');
+      const count = document.getElementById('studio-still-count');
+      const stills = state.stills || [];
+      if (count) count.textContent = stills.length;
+      if (!list) return;
+
+      list.innerHTML = stills.length ? stills.map(s => `
+        <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${resolveImageUrl(s.image)}" class="w-14 h-10 rounded-lg object-cover bg-zinc-950 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(s.title)}</div>
+              <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(s.category)}</div>
+            </div>
+          </div>
+          <button onclick="deleteStill('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold hover:bg-red-500/25 shrink-0">Remove</button>
+        </div>
+      `).join('') : '<p class="text-xs text-zinc-500">No stills uploaded yet.</p>';
+    }
+
+    // =========================================================
+    // 16. CINEMA VIDEO LIGHTBOX & IMAGE LIGHTBOX
+    // =========================================================
+    function openVideoLightbox(id) {
+      const v = (state.videos || []).find(item => item.id === id);
+      if (!v) return;
+
+      const modal = document.getElementById('video-lightbox');
+      const container = document.getElementById('lb-player-container');
+      const iframe = document.getElementById('lb-iframe');
+      const titleEl = document.getElementById('lb-video-title');
+      const catEl = document.getElementById('lb-video-cat');
+      const notesEl = document.getElementById('lb-video-notes');
+      const driveLink = document.getElementById('lb-gdrive-direct');
+
+      if (titleEl) titleEl.textContent = v.title || 'Untitled Edit';
+      if (catEl) catEl.textContent = (v.category || 'Video').toUpperCase();
+      if (notesEl) {
+        if (v.notes) {
+          notesEl.textContent = v.notes;
+          notesEl.classList.remove('hidden');
+        } else {
+          notesEl.classList.add('hidden');
+        }
+      }
+
+      if (container) {
+        container.className = v.orientation === 'vertical'
+          ? 'w-full max-w-sm aspect-[9/16] max-h-[75vh] bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl'
+          : 'w-full aspect-video bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl';
+      }
+
+      const rawUrl = (v.gdriveUrl || '').trim();
+      const gId = extractGDriveId(rawUrl);
+      if (driveLink) {
+        driveLink.href = rawUrl || '#';
+        driveLink.classList.toggle('hidden', !rawUrl);
+      }
+
+      if (iframe) {
+        if (gId) {
+          iframe.src = `https://drive.google.com/file/d/${gId}/preview`;
+        } else if (rawUrl) {
+          iframe.src = rawUrl;
+        } else {
+          iframe.src = '';
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeVideoLightbox(e) {
+      if (e && e.target && e.target.id !== 'video-lightbox') return;
+      const modal = document.getElementById('video-lightbox');
+      const iframe = document.getElementById('lb-iframe');
+      if (iframe) iframe.src = '';
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openImageLightbox(id) {
+      const s = (state.stills || []).find(item => item.id === id);
+      if (!s) return;
+      const modal = document.getElementById('image-lightbox');
+      const img = document.getElementById('lb-img');
+      const title = document.getElementById('lb-img-title');
+      const cat = document.getElementById('lb-img-cat');
+
+      if (img) img.src = resolveImageUrl(s.image);
+      if (title) title.textContent = s.title || '';
+      if (cat) cat.textContent = s.category || '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeImageLightbox(e) {
+      if (e && e.target && e.target.id !== 'image-lightbox') return;
+      const modal = document.getElementById('image-lightbox');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================
+    // 17. EDITOR STUDIO DRAWER & CLIENT PREVIEW CONTROLS
+    // =========================================================
+    function openStudio() {
+      if (isLockedClientMode) return;
+      const backdrop = document.getElementById('studio-backdrop');
+      const drawer = document.getElementById('studio-drawer');
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (drawer) drawer.classList.remove('translate-x-full');
+    }
+
+    function closeStudio() {
+      const backdrop = document.getElementById('studio-backdrop');
+      const drawer = document.getElementById('studio-drawer');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function switchStudioTab(tab) {
+      ['themes', 'videos', 'stills', 'tools', 'fonts', 'profile'].forEach(t => {
+        const panel = document.getElementById('stab-' + t);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.studio-tab').forEach(btn => {
+        const active = btn.dataset.stab === tab;
+        btn.className = 'studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ' +
+          (active ? 'bg-red-600 text-white' : 'bg-zinc-900 text-zinc-400 hover:text-white');
+      });
+    }
+
+    function toggleClientPreview(enable) {
+      if (isLockedClientMode) return;
+      isClientPreview = !!enable;
+      closeStudio();
+      const toolbar = document.getElementById('editor-toolbar-controls');
+      const floatEdit = document.getElementById('floating-edit-btn');
+      const restoreBtn = document.getElementById('restore-editor-btn');
+
+      if (toolbar) toolbar.classList.toggle('hidden', isClientPreview);
+      if (floatEdit) floatEdit.classList.toggle('hidden', isClientPreview);
+      if (restoreBtn) restoreBtn.classList.toggle('hidden', !isClientPreview);
+
+      if (isClientPreview) {
+        showToast('Previewing Client View — press Esc to exit');
+      }
+    }
+
+    function applyLockedClientMode() {
+      isClientPreview = true;
+      ['#editor-toolbar-controls', '#floating-edit-btn', '#restore-editor-btn', '#studio-backdrop', '#studio-drawer', '#export-links-modal', '#hosting-guide-modal'].forEach(sel => {
+        const el = document.querySelector(sel);
+        if (el) el.remove();
+      });
+    }
+
+    // =========================================================
+    // 18. TWO-TYPE PUBLISH & EXPORT (GITHUB CLIENT LINK VS BACKUP)
+    // =========================================================
+    function openExportLinksModal() {
+      if (isLockedClientMode) return;
+      const modal = document.getElementById('export-links-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeExportLinksModal(e) {
+      if (e && e.target && e.target.id !== 'export-links-modal') return;
+      const modal = document.getElementById('export-links-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openGithubGuideFromModal() {
+      closeExportLinksModal();
+      const guide = document.getElementById('hosting-guide-modal');
+      if (guide) guide.classList.remove('hidden');
+    }
+
+    function downloadPortfolioHTML(mode) {
+      const isClient = mode === 'client';
+      const clone = document.documentElement.cloneNode(true);
+      clone.setAttribute('data-theme', state.theme);
+      clone.setAttribute('data-mode', state.mode);
+
+      if (isClient) {
+        ['#editor-toolbar-controls', '#floating-edit-btn', '#restore-editor-btn', '#studio-backdrop', '#studio-drawer', '#export-links-modal', '#hosting-guide-modal'].forEach(sel => {
+          const el = clone.querySelector(sel);
+          if (el) el.remove();
+        });
+      }
+
+      const safeStateJson = JSON.stringify(state).replace(/<\/script>/gi, '<\\/script>');
+      const bakedScript = document.createElement('script');
+      bakedScript.textContent = `window.__BAKED_MODE__ = ${JSON.stringify(isClient ? 'client' : 'edit')}; window.__BAKED_STATE__ = ${safeStateJson};`;
+
+      const bodyEl = clone.querySelector('body');
+      const mainScript = bodyEl ? bodyEl.querySelector('script') : null;
+      if (bodyEl && mainScript) {
+        bodyEl.insertBefore(bakedScript, mainScript);
+      } else if (bodyEl) {
+        bodyEl.appendChild(bakedScript);
+      }
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = isClient ? 'index.html' : 'portfolio-studio-editable.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      closeExportLinksModal();
+      if (isClient) {
+        const guide = document.getElementById('hosting-guide-modal');
+        if (guide) guide.classList.remove('hidden');
+      } else {
+        showToast('Downloaded portfolio-studio-editable.html!');
+      }
+    }
+
+    function closeHostingGuideModal(e) {
+      if (e && e.target && e.target.id !== 'hosting-guide-modal') return;
+      const modal = document.getElementById('hosting-guide-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================
+    // 19. RESET DEMO, SCROLL REVEAL & INITIALIZATION
+    // =========================================================
+    function resetDemoData() {
+      state = cloneObj(DEFAULT_STATE);
+      persistState();
+      initApp();
+      showToast('Demo portfolio restored.');
+    }
+
+    let revealObserver = null;
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+      }
+      els.forEach(el => revealObserver.observe(el));
+    }
+
+    function initApp() {
+      populateQuickThemeSelect();
+      setTheme(state.theme, false);
+      setMode(state.mode);
+      renderScrollModeButtons();
+
+      if (state.customFontData) {
+        applySavedCustomFont();
+      } else {
+        setFontPairing(state.fontId, true);
+      }
+
+      renderProfile();
+      renderCustomTradArtwork();
+      renderTools();
+      renderPortfolio();
+      renderStudioVideosList();
+      renderStudioStillsList();
+      switchStudioTab('themes');
+      switchCoverTab('upload');
+      setFormOrientation('vertical');
+      initTraditional3D();
+
+      if (isLockedClientMode) {
+        applyLockedClientMode();
+      } else if (loadedHashEditOnce) {
+        showToast('Student Edit Backup loaded into Studio!');
+      }
+    }
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeVideoLightbox();
+        closeImageLightbox();
+        closeExportLinksModal();
+        closeHostingGuideModal();
+        closeStudio();
+        if (isClientPreview && !isLockedClientMode) {
+          toggleClientPreview(false);
+        }
+      }
+    });
+
+    window.addEventListener('load', initApp);
+  </script>
+</body>
+</html>
